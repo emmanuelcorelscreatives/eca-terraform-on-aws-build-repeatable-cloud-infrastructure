@@ -1,0 +1,9 @@
+Terraform on AWS: Build Repeatable Cloud Infrastructure — Lesson 25: Extract a Focused Application Module
+Resource: Application module extraction check
+Purpose: Help the student review the code move without applying a change to existing infrastructure.
+
+Compare the earlier single root to modules/app_environment/ in the clean-checkout reference. Identify the VPC, subnet, route and gateway in network.tf; the instance, IAM profile and pinned user data in runtime.tf; and app.sh.tftpl and releases/ beside them. Provider configuration and backend selection stay in the calling root. The independent bootstrap bucket is not part of this module.
+
+Prerequisite: the previous state-recovery worksheet and a known resource inventory for any existing lab. In the offline reference, inspect blocks only. No prior deployment, backend or state is needed. For an earlier live lab, a code move alone is not an ownership move; do not copy this finished reference over its configuration. Next, trace the interface in lesson 26 before reviewing addresses in lesson 27.
+
+Saved course plan: 2026-11-01. Offline reference adaptation: 2026-12-12.

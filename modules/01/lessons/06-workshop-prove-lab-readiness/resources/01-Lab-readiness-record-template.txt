@@ -1,0 +1,69 @@
+Terraform on AWS: Build Repeatable Cloud Infrastructure — Lesson 6: Workshop: Prove Lab Readiness
+Resource: Lab readiness record template
+Purpose: Give each learner a fillable, evidence-based record to complete before provisioning.
+
+# Lab readiness record
+
+Checked on: ______
+Decision: PENDING / READY
+Keep this filled record outside the shared repository if its identifiers or approval details are restricted. Never put credentials or tokens in it.
+
+## Version manifest
+Terraform version: ______
+AWS CLI version: ______
+Git version: ______
+Starting repository commit: ______
+.terraform.lock.hcl present: YES / NO
+
+## Authorization and access
+Approved AWS account ID or approved internal reference: ______
+Approved region: ______
+Approving owner or instruction reference: ______
+Permitted access path and profile name: ______
+Observed Account from get-caller-identity: ______
+Observed Arn or approved internal reference: ______
+Observed identity matches approved scope: YES / NO / PENDING
+Region used for describe-vpcs dry-run: ______
+Read-check result and date: ______
+Approved deployment role and its intended network, compute, instance-role and cleanup scope: ______
+Permissions or approvals awaiting confirmation: ______
+
+## Anticipated inventory
+For each item, fill in owner, status (planned / supplied / existing), expected environment, cost assumption if relevant, and cleanup destination.
+Development: VPC; subnet; internet gateway; route table; association; security group; EC2 instance; root volume; public-address arrangement; instance profile and role.
+Staging: VPC; subnet; internet gateway; route table; association; security group; EC2 instance; root volume; public-address arrangement; instance profile and role.
+Backend, tracked separately: S3 state bucket; backend objects; independent bootstrap state; retention owner.
+Approved application ingress source: ______
+Inbound SSH planned: NO
+
+## Bounded session and cost
+Session start: ______  Planned stop: ______  Calendar reminder set: ______
+Hours both environments overlap: ______
+Instance type and quantity: ______
+Instance-hours: ______
+Root-volume type, size and quantity: ______
+Public IPv4 addresses and address-hours, if used: ______
+Transfer allowance and any other charged components: ______
+Calculator region and estimate date: ______
+Estimated session cost and currency: ______
+Spending ceiling and alert responder: ______
+Possible charges remaining after instances stop: ______
+
+## Cleanup order and ownership
+1. Confirm the target environment and review its proposed removal.
+2. Retire development and staging separately; verify the instances and attached root storage are gone.
+3. Reconcile security groups, route associations and routes, internet gateways, subnets, VPCs, public addresses and residual volumes against the inventory.
+4. Remove lab-owned instance profiles and roles only after they are unused; preserve supplied identities.
+5. Reconcile backend objects and retain or retire the state bucket and bootstrap state only under the approved retention decision.
+Cleanup owner: ______  Backend retention decision and owner: ______
+
+## Final decision
+Identity observed and matched to approval: ______
+Region checked: ______
+Inventory ownership complete: ______
+Session estimate within ceiling: ______
+Cleanup and retention approved: ______
+Unresolved blocker and owner, if any: ______
+Decision and date: ______
+
+Verified course plan date: 2026-11-01

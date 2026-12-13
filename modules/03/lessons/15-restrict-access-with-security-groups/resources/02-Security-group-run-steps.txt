@@ -1,0 +1,17 @@
+Terraform on AWS: Build Repeatable Cloud Infrastructure — Lesson 15: Restrict Access with Security Groups
+Resource: Security-group run steps
+Purpose: Commands and review points for applying the example without inventing lab-specific input values.
+
+In the Terraform root containing the existing VPC, add security-group.tf. Change aws_vpc.lab.id if your VPC resource has another address. If app_port or approved_client_cidr is already declared, reuse the existing declaration instead of duplicating it.
+
+terraform fmt
+terraform validate
+terraform plan
+
+At the input prompts, supply the application’s documented listening port and the approved public IPv4 source range. Review the complete proposed actions. Expect only the intended security group and its application-ingress and HTTPS-egress rules; stop for unexpected changes.
+
+terraform apply
+
+Enter the same inputs, review the newly generated plan, and approve only if it still matches. After a successful apply, inspect the created group in the EC2 console under Security Groups. Confirm one intended application ingress rule, no inbound SSH rule, and the intended outbound TCP 443 rule. Check any other groups attached when the instance is provisioned.
+
+Verified course plan date: 2026-11-01

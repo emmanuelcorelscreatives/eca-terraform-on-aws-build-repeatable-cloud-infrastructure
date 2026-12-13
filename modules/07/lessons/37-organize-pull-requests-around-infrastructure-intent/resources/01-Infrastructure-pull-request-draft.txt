@@ -1,0 +1,40 @@
+Terraform on AWS: Build Repeatable Cloud Infrastructure — Lesson 37: Organize Pull Requests Around Infrastructure Intent
+Resource: Infrastructure pull-request draft
+Purpose: A reusable description to fill with the actual diff and sanitized plan evidence.
+
+Title: [environment]: [intended infrastructure outcome]
+
+## Why
+[What problem does this change solve?]
+
+## Scope
+Target environment and Terraform root: [name and path]
+Intended resources: [names or addresses, once confirmed]
+Changed configuration: [briefly identify changed inputs or files]
+Outside scope: [other environments or shared components not intended to change]
+
+## Expected actions
+[Describe the proposed creates, in-place updates, replacements, and destroys. Mark these as expectations until checked against a plan.]
+
+## Plan evidence
+Status: [awaiting review / reviewed]
+Environment: [confirm from the reviewed plan]
+Resource address and proposed action: [copy accurately]
+Relevant difference: [short, manually reviewed and sanitized human-readable excerpt]
+Add/change/destroy summary: [copy accurately]
+Unexpected actions and disposition: [investigation or explanation]
+Do not attach saved plan files, plan JSON, state, credentials, or unreviewed output.
+
+## Risk and response
+[What could go wrong? What plan action or environment mismatch stops the change? What configuration change would you propose if reversal is needed?]
+
+## Verification
+- [ ] Compare the changed files with the stated scope.
+- [ ] Review the plan for the intended root and reconcile every unexpected action.
+- [ ] Check that other environments have no unintended proposed changes.
+- [ ] After an approved apply, verify the affected AWS resources and application behavior.
+- [ ] Check a fresh plan for unexpected changes.
+
+Leave checks incomplete until the corresponding work has actually been done. Update the description when the diff or plan changes.
+
+Verified course plan date: 2026-11-01

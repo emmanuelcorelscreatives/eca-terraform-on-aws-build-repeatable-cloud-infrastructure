@@ -1,0 +1,14 @@
+Terraform on AWS: Build Repeatable Cloud Infrastructure — Lesson 36: Workshop: Complete a Change Review
+Resource: Review commands
+Purpose: Provide the exact development-root commands used to inspect a saved plan, examine drift, and verify reconciliation.
+
+Run from the repository root after selecting the authorized development account, region, and initialized root. These commands review proposals; none applies infrastructure changes.
+
+terraform -chdir=envs/dev plan -out=review.tfplan
+terraform -chdir=envs/dev show -no-color review.tfplan
+terraform -chdir=envs/dev plan -refresh-only
+terraform -chdir=envs/dev plan
+
+The saved plan is written inside envs/dev. Keep it out of version control and handle it as a sensitive local artifact. Transcribe actual addresses and actions into the worksheet. A normal plan with no proposed changes is the final drift-reconciliation check; if it still proposes changes, investigate them instead of marking the review complete.
+
+Verified course plan date: 2026-11-01

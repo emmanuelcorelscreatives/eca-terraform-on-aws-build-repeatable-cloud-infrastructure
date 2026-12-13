@@ -1,0 +1,9 @@
+Terraform on AWS: Build Repeatable Cloud Infrastructure — Lesson 30: Workshop: Deploy Both Environments
+Resource: Two-root deployment worksheet
+Purpose: Record observed deployment and isolation evidence without substituting sample IDs or results.
+
+Track: clean-checkout offline review. Record the commit and compare both default-workspace key declarations, environment names and CIDRs using lesson 28. Record the development tag before and after the fixture change (baseline → dev-trial), the staging baseline, the unchanged release pin, and the changed files. Do not record invented AWS IDs, endpoints, current state or a staging live no-change result.
+
+Expected mock observations: development EC2 has LabNote=dev-trial, VPC has no LabNote, and AppVersion stays at the selected release. Staging has LabNote=baseline and its own subnet and IAM name. Mark deployment, state inventory, remote health and applied-state no-change as not exercised. Only separately authorized live study may complete those original recording objectives.
+
+Saved course plan: 2026-11-01. Offline reference adaptation: 2026-12-12.

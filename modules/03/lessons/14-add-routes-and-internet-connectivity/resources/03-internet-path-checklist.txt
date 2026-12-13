@@ -1,0 +1,20 @@
+Terraform on AWS: Build Repeatable Cloud Infrastructure — Lesson 14: Add Routes and Internet Connectivity
+Resource: internet-path-checklist
+Purpose: Verify the routing chain and distinguish routing from public addressing and traffic permission.
+
+[ ] The internet gateway is attached to the intended VPC.
+[ ] The custom route table belongs to the intended VPC.
+[ ] The route table retains the automatically created local route for the VPC CIDR.
+[ ] The standalone IPv4 route has destination 0.0.0.0/0.
+[ ] The default route targets the intended internet gateway.
+[ ] The lab subnet is explicitly associated with the custom route table.
+[ ] The reviewed plan does not replace the existing VPC or subnet.
+[ ] A post-apply plan proposes no further infrastructure change.
+[ ] VPC-local traffic can be traced through the more specific local route.
+[ ] External IPv4 traffic can be traced through 0.0.0.0/0 to the internet gateway.
+[ ] The route is not mistaken for public IPv4 address assignment.
+[ ] The route is not mistaken for security-group permission.
+[ ] No application ingress port has been opened in this lesson.
+
+
+Verified course plan date: 2026-11-01

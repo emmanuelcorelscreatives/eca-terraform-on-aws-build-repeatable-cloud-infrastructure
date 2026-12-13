@@ -1,0 +1,22 @@
+Terraform on AWS: Build Repeatable Cloud Infrastructure — Lesson 40: Bind Review to the Applied Change
+Resource: Saved-plan review record
+Purpose: A fill-in record that ties an approval to one plan artifact and its intended execution context.
+
+Change reason: [state the intended infrastructure change]
+Commit: [full output of git rev-parse HEAD]
+Environment root: envs/dev
+Backend bucket and key: [copy the configured values for this root]
+Authorized account and region: [copy the verified target]
+Input source: [automatic values and/or exact variable-file path used]
+Relevant input values: [record non-secret values needed to identify the change; refer to restricted evidence for secrets]
+Plan command: [exact command run, including any variable-file option]
+Saved artifact: review.tfplan
+Artifact location or run: [restricted retrieval reference]
+SHA-256 digest: [full digest from the saved file]
+Reviewed actions and risks: [actual plan findings, including any replacement or deletion]
+Review decision: [approver, decision, and the exact digest approved]
+Pre-apply checks: [commit, working tree, digest, authorized account, backend target]
+Apply command and run: [record only if executed]
+Actual outcome: [record only after the run finishes]
+
+Verified course plan date: 2026-11-01

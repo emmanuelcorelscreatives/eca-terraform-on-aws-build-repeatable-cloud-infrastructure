@@ -1,0 +1,15 @@
+Terraform on AWS: Build Repeatable Cloud Infrastructure — Lesson 19: Understand State and Its Security Boundary
+Resource: State inspection pocket checklist
+Purpose: A short, read-only reference for repeating the lesson’s checks without displaying the full state.
+
+From the application Terraform root:
+1. List recorded addresses: terraform state list
+2. With Python 3 available, print selected local-state metadata only: python3 -c 'import json; s=json.load(open("terraform.tfstate")); print({k:s.get(k) for k in ("version","terraform_version","serial","lineage")})'
+   PowerShell alternative: Get-Content -Raw terraform.tfstate | ConvertFrom-Json | Select-Object version,terraform_version,serial,lineage
+3. Check whether conventional state files are tracked: git ls-files -- terraform.tfstate terraform.tfstate.backup
+4. Check the ignore rule for local state: git check-ignore -v terraform.tfstate
+5. If state is missing or its history is unexpected, pause before applying and compare the record with live AWS resources. Do not use an empty state file as a cleanup method.
+
+Terraform documents address inspection, state metadata and its resource bindings, and the need to protect state because it can contain sensitive values. ([developer.hashicorp.com](https://developer.hashicorp.com/terraform/cli/state/inspect?utm_source=openai))
+
+Verified course plan date: 2026-11-01

@@ -1,0 +1,22 @@
+Terraform on AWS: Build Repeatable Cloud Infrastructure — Lesson 22: Migrate Local State to the Backend
+Resource: Application state migration record
+Purpose: Record the migration destination and the two post-migration checks without copying sensitive state contents.
+
+Application root: ____________________
+Authorized AWS account: ____________________
+S3 state bucket: ____________________
+Exact S3 state key: ____________________
+Backend region: ____________________
+Confirmed destination was available before migration: Yes / Stop and investigate
+Confirmed nonempty application-root terraform.tfstate: Yes / Stop
+Private backup directory outside repository: ____________________
+Migration command: terraform init -migrate-state
+Initialization completed successfully: Yes / Stop
+Exact destination object checked with aws s3api head-object: Yes / Stop
+Object metadata observed, without copying state contents: ____________________
+Managed resource addresses expected from the existing lab: ____________________
+Addresses observed with terraform state list: ____________________
+Expected managed addresses accounted for: Yes / Stop
+Keep the local backup protected. Do not use the old local file or a different backend key as a second working state for these resources.
+
+Verified course plan date: 2026-11-01

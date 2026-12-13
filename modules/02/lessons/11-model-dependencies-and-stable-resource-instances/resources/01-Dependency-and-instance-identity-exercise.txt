@@ -1,0 +1,55 @@
+Terraform on AWS: Build Repeatable Cloud Infrastructure — Lesson 11: Model Dependencies and Stable Resource Instances
+Resource: Dependency and instance-identity exercise
+Purpose: Copyable starting configuration and the single edit used for the comparison.
+
+Create examples/dependencies/main.tf with this complete starting configuration:
+
+resource "terraform_data" "catalog" {
+  input = "release-1"
+}
+
+resource "terraform_data" "receipt" {
+  input = terraform_data.catalog.output
+}
+
+locals {
+  components = {
+    api    = "http"
+    worker = "jobs"
+  }
+
+  ordered_components = ["api", "worker"]
+}
+
+resource "terraform_data" "named" {
+  for_each = local.components
+  input    = "${each.key}:${each.value}"
+}
+
+resource "terraform_data" "indexed" {
+  count = length(local.ordered_components)
+  input = local.ordered_components[count.index]
+}
+
+Run from the repository root:
+terraform -chdir=examples/dependencies init
+terraform -chdir=examples/dependencies plan
+terraform -chdir=examples/dependencies graph
+terraform -chdir=examples/dependencies apply
+
+Inspect the apply proposal before entering yes. After the initial apply, change only these two portions of the locals block:
+
+components = {
+  api       = "http"
+  worker    = "jobs"
+  scheduler = "timed"
+}
+
+ordered_components = ["scheduler", "api", "worker"]
+
+Then run:
+terraform -chdir=examples/dependencies plan
+
+Compare the instance addresses and input changes. Do not apply the second plan as part of this exercise. The example uses Terraform’s built-in terraform_data resource, which does not create an AWS object. ([developer.hashicorp.com](https://developer.hashicorp.com/terraform/language/resources/terraform-data?product_intent=terraform&utm_source=openai))
+
+Verified course plan date: 2026-11-01

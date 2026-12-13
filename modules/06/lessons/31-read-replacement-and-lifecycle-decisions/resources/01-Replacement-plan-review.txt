@@ -1,0 +1,19 @@
+Terraform on AWS: Build Repeatable Cloud Infrastructure — Lesson 31: Read Replacement and Lifecycle Decisions
+Resource: Replacement plan review
+Purpose: Record the cause, impact, and decision for a proposed replacement without applying it.
+
+Run from the repository root: terraform -chdir=envs/dev plan -no-color
+
+Environment reviewed: __________
+Requested change: __________
+Resource address and proposed action: __________
+Argument marked as causing replacement, if any: __________
+Configured value and planned value: __________
+If the value comes from a lookup, what does the lookup select? __________
+Other resources or outputs proposed to change: __________
+Impact on instance identity, application startup, endpoint, and availability: __________
+Decision: keep the tested image / review an image upgrade separately / stop for investigation / no replacement proposed
+Reason for decision: __________
+If configuration changes, run a new plan and review all its actions before any apply.
+
+Verified course plan date: 2026-11-01

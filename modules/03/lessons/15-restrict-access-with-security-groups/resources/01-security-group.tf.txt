@@ -1,0 +1,44 @@
+Terraform on AWS: Build Repeatable Cloud Infrastructure — Lesson 15: Restrict Access with Security Groups
+Resource: security-group.tf
+Purpose: Complete example security-group configuration to add to the existing Terraform root after matching its VPC resource address.
+
+variable "app_port" {
+  description = "Port on which the supplied application listens."
+  type        = number
+}
+
+variable "approved_client_cidr" {
+  description = "Approved public IPv4 source range for application access."
+  type        = string
+}
+
+resource "aws_security_group" "app" {
+  name        = "lab-app-sg"
+  description = "Approved application ingress and HTTPS egress"
+  vpc_id      = aws_vpc.lab.id
+
+  tags = {
+    Name = "lab-app-sg"
+  }
+}
+
+resource "aws_vpc_security_group_ingress_rule" "app" {
+  security_group_id = aws_security_group.app.id
+  description       = "Application access from approved clients"
+  cidr_ipv4         = var.approved_client_cidr
+  from_port         = var.app_port
+  to_port           = var.app_port
+  ip_protocol       = "tcp"
+}
+
+resource "aws_vpc_security_group_egress_rule" "https" {
+  security_group_id = aws_security_group.app.id
+  description       = "HTTPS for bootstrap and Systems Manager"
+  cidr_ipv4         = "0.0.0.0/0"
+  from_port         = 443
+  to_port           = 443
+  ip_protocol       = "tcp"
+}
+
+
+Verified course plan date: 2026-11-01

@@ -1,0 +1,12 @@
+Terraform on AWS: Build Repeatable Cloud Infrastructure — Lesson 28: Create Separate Environment Roots
+Resource: Two-root configuration worksheet
+Purpose: Record the existing state destination and prepare distinct development and staging root values before either plan.
+
+Reference checkout contract (default workspace):
+Root             Module source                  State key                       VPC             Derived subnet
+envs/dev         ../../modules/app_environment  envs/dev/terraform.tfstate      10.42.0.0/16    10.42.1.0/24
+envs/staging     ../../modules/app_environment  envs/staging/terraform.tfstate  10.43.0.0/16    10.43.1.0/24
+
+Find each value in its root and the module. The recording uses different example names/ranges; do not overlay them. Both roots require a pinned provider and their own lock file, and both declare use_lockfile = true. The account/region/AMI/client examples are documentation only. No backend connection is needed to compare files or run backend-disabled validation. If an existing deployment needs its old key, stop and use the separately reviewed migration process, not these fresh-checkout keys. Next, compare directory selection, workspace selection and IAM permissions.
+
+Saved course plan: 2026-11-01. Offline reference adaptation: 2026-12-12.

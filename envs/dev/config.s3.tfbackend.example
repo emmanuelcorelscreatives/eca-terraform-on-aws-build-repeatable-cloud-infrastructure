@@ -1,0 +1,3 @@
+# Deliberately non-deployable example. Set only bucket and region in the private copy.
+bucket = "example-not-a-real-lab-state-bucket"
+region = "us-east-2"

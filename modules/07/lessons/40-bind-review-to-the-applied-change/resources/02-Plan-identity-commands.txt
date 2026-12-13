@@ -1,0 +1,22 @@
+Terraform on AWS: Build Repeatable Cloud Infrastructure — Lesson 40: Bind Review to the Applied Change
+Resource: Plan identity commands
+Purpose: Commands for creating, inspecting, identifying, and applying the reviewed development plan from the repository root.
+
+git status --short
+git rev-parse HEAD
+git check-ignore envs/dev/review.tfplan
+terraform -chdir=envs/dev plan -input=false -out=review.tfplan
+terraform -chdir=envs/dev show -no-color review.tfplan
+sha256sum envs/dev/review.tfplan
+
+Before an approved apply, repeat:
+git rev-parse HEAD
+git status --short
+sha256sum envs/dev/review.tfplan
+
+Only after approval and successful identity checks:
+terraform -chdir=envs/dev apply -input=false review.tfplan
+
+If the root requires an explicit variable file, supply its actual -var-file option when planning and record that choice. On macOS, replace the digest command with shasum -a 256 envs/dev/review.tfplan. In PowerShell, use Get-FileHash envs/dev/review.tfplan -Algorithm SHA256. If configuration, state, target, or artifact identity changes, create and review a new saved plan.
+
+Verified course plan date: 2026-11-01

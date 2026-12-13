@@ -1,0 +1,40 @@
+Terraform on AWS: Build Repeatable Cloud Infrastructure — Lesson 43: Review the Final Repository Contract
+Resource: Final repository review checklist
+Purpose: Record path-specific handover checks and actionable omissions without claiming a deployment result.
+
+For every line, record Present / Needs work / Not applicable, the repository path inspected, and a short evidence note. Do not record credentials or state contents.
+
+STRUCTURE
+[ ] bootstrap/ is an independent Terraform root for the state bucket; its configuration and dependency lock file are tracked.
+[ ] modules/app_environment/ contains the shared network and application configuration, its inputs, and useful outputs.
+[ ] envs/dev/ and envs/staging/ each call the shared module rather than maintaining copied resource definitions.
+[ ] app/ or templates/ contains or identifies the supplied application material needed at boot.
+[ ] README.md, docs/, and .github/workflows/ contain the operating instructions and checks described below.
+
+ENVIRONMENT SEPARATION
+[ ] Each environment root has its own tracked .terraform.lock.hcl.
+[ ] Backend state object keys differ between development and staging; both roots enable use_lockfile.
+[ ] Root inputs identify distinct environment names and network CIDRs.
+[ ] Documentation identifies the backend bucket and the approved access path without embedding credentials.
+
+CONTROLS AND TRACKED FILES
+[ ] Review application ingress source, absence of inbound SSH, instance profile, encrypted root storage, and the required instance metadata setting against the lab design.
+[ ] Review the bootstrap state-bucket controls and access instructions.
+[ ] .gitignore excludes local Terraform directories, state, saved plans, and private local inputs or credentials; it does not exclude .terraform.lock.hcl.
+[ ] git ls-files confirms no sensitive local files are tracked. If one is found, record only its path and follow the team's exposure-handling process.
+[ ] CI checks formatting and validates both roots; review its triggers, token permissions, and any cloud-connected job's trusted scope.
+
+PREREQUISITES AND OPERATIONS
+[ ] Instructions name required tool versions or constraints, the authorized AWS account and region check, the approved access path, and spending expectations.
+[ ] Instructions identify the application artifact source, pinned version, integrity check, and any separate preparation step.
+[ ] Commands identify their working directory and distinguish bootstrap/, envs/dev/, and envs/staging/.
+[ ] Instructions cover backend preparation, environment verification, and retirement order, including how bootstrap state is retained or handled.
+
+FINDING RECORD — repeat for each omission
+Path: __________
+What another operator needs: __________
+Requested correction: __________
+How to recognize the corrected repository: __________
+Review status: __________
+
+Verified course plan date: 2026-11-01

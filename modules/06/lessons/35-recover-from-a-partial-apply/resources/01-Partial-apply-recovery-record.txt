@@ -1,0 +1,20 @@
+Terraform on AWS: Build Repeatable Cloud Infrastructure — Lesson 35: Recover from a Partial Apply
+Resource: Partial-apply recovery record
+Purpose: Capture the observations needed to justify a fresh development plan without modifying state by hand.
+
+Environment root: envs/dev
+Failed command and exact denied action or dependency error: __________
+Authorized AWS account and role, checked with aws sts get-caller-identity: __________
+Approved region: __________
+Security group configuration address from terraform state list: __________
+Recorded security group ID from terraform state show: __________
+Live AWS group ID, VPC ID, and tags: __________
+Live inbound rule, port, and source range; outbound rules noted separately: __________
+Diagnostic terraform plan: expected actions __________; unexpected actions __________
+Underlying cause and authorized correction: __________
+Fresh plan: terraform -chdir=envs/dev plan -out=recovery-dev.tfplan
+Inspection: terraform -chdir=envs/dev show recovery-dev.tfplan
+Decision: Accept for later review / Stop and investigate. Reason: __________
+Keep the saved plan out of Git; do not apply an earlier plan or edit state JSON. Terraform records changes after an apply error rather than rolling back automatically. ([developer.hashicorp.com](https://developer.hashicorp.com/terraform/cli/commands/apply?utm_source=openai)) State-list and state-show inspect recorded resources, while a normal plan reads remote objects before proposing actions. ([developer.hashicorp.com](https://developer.hashicorp.com/terraform/cli/state/inspect?utm_source=openai)) AWS provides group-ID and rule-by-group-ID lookups; adding an inbound rule uses ec2:AuthorizeSecurityGroupIngress. ([docs.aws.amazon.com](https://docs.aws.amazon.com/cli/latest/reference/ec2/describe-security-groups.html?utm_source=openai)) Saved plans can contain sensitive values. ([developer.hashicorp.com](https://developer.hashicorp.com/terraform/cli/commands/plan?utm_source=openai))
+
+Verified course plan date: 2026-11-01

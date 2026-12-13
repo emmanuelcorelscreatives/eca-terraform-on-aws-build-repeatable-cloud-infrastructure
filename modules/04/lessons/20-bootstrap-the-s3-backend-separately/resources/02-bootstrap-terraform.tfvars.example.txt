@@ -1,0 +1,9 @@
+Terraform on AWS: Build Repeatable Cloud Infrastructure — Lesson 20: Bootstrap the S3 Backend Separately
+Resource: bootstrap/terraform.tfvars.example
+Purpose: Copy to bootstrap/terraform.tfvars and replace both values as appropriate before planning.
+
+aws_region    = "us-east-2"
+bucket_suffix = "replace123"
+
+
+Verified course plan date: 2026-11-01

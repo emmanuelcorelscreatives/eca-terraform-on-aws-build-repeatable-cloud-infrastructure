@@ -1,0 +1,24 @@
+Terraform on AWS: Build Repeatable Cloud Infrastructure — Lesson 39: Authenticate and Scope Cloud-Connected Runs
+Resource: trust-policy.json
+Purpose: Illustrative exact-subject AWS role trust-policy draft; replace all example identifiers before use.
+
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Principal": {
+        "Federated": "arn:aws:iam::111122223333:oidc-provider/token.actions.githubusercontent.com"
+      },
+      "Action": "sts:AssumeRoleWithWebIdentity",
+      "Condition": {
+        "StringEquals": {
+          "token.actions.githubusercontent.com:aud": "sts.amazonaws.com",
+          "token.actions.githubusercontent.com:sub": "repo:acme-labs@123456/terraform-aws-lab@456789:environment:dev"
+        }
+      }
+    }
+  ]
+}
+
+Verified course plan date: 2026-11-01

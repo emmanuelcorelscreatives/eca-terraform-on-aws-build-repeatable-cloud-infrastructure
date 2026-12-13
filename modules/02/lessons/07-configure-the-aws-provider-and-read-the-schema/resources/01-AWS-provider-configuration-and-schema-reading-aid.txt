@@ -1,0 +1,28 @@
+Terraform on AWS: Build Repeatable Cloud Infrastructure — Lesson 7: Configure the AWS Provider and Read the Schema
+Resource: AWS provider configuration and schema reading aid
+Purpose: Provide a copyable provider configuration example and a compact guide to reading the installed provider’s resource documentation.
+
+In the repository’s existing terraform block, retain its existing required_version and add:
+
+required_providers {
+  aws = {
+    source  = "hashicorp/aws"
+    version = "~> 6.0"
+  }
+}
+
+Create providers.tf in the same Terraform root directory:
+
+provider "aws" {
+  region = "us-east-2"
+}
+
+Replace us-east-2 with the authorized region from your readiness record before running Terraform. Continue using the approved credential path; do not add access keys or session tokens to the provider block.
+
+From the Terraform root directory, run:
+terraform init
+terraform providers schema -json
+
+After successful initialization, inspect the hashicorp/aws selection in .terraform.lock.hcl. In the Terraform Registry, select that provider version and open the aws_cloudwatch_log_group resource documentation. Under Argument Reference, find name, retention_in_days, tags, and region. Under Attribute Reference, find arn and tags_all. In the machine-readable schema, required means a value must be supplied; optional means it may be omitted; computed means the provider can supply its value. A field can be both optional and computed.
+
+Verified course plan date: 2026-11-01

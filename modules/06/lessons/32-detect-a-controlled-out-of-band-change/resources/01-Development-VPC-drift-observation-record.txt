@@ -1,0 +1,18 @@
+Terraform on AWS: Build Repeatable Cloud Infrastructure — Lesson 32: Detect a Controlled Out-of-Band Change
+Resource: Development VPC drift observation record
+Purpose: Capture the three observed values and the normal plan’s proposal without changing state or infrastructure.
+
+Environment root: envs/dev
+AWS account and region: __________
+Terraform VPC resource address, copied from terraform state list: __________
+VPC ID, copied from terraform state show: __________
+Name declared by the configuration and development inputs: __________
+Name recorded by terraform state show before the console edit: __________
+Name reported on the AWS VPC Tags tab after the edit: __________
+Name recorded by terraform state show after terraform plan: __________
+Outside change reported by the normal plan: __________
+Action proposed by the normal plan for this VPC: __________
+Other plan differences, if any: __________
+Checks: The VPC ID in AWS matches the ID in state. Only the intended development VPC tag was edited. No plan was applied.
+
+Verified course plan date: 2026-11-01

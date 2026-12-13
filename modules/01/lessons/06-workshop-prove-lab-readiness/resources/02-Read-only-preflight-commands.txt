@@ -1,0 +1,18 @@
+Terraform on AWS: Build Repeatable Cloud Infrastructure — Lesson 6: Workshop: Prove Lab Readiness
+Resource: Read-only preflight commands
+Purpose: Provide the exact commands used in the lesson without implying that example profile and region values are authorized.
+
+Replace lab and us-east-2 with your approved profile and region. Record actual outputs, not example values.
+
+terraform version
+aws --version
+git --version
+git rev-parse --short HEAD
+aws configure list --profile lab
+aws sts get-caller-identity --profile lab
+aws ec2 describe-vpcs --profile lab --region us-east-2 --dry-run
+git status --short
+
+The describe-vpcs dry run checks permission for that read action only. It creates no VPC. An identity response identifies the caller but does not grant authorization to provision.
+
+Verified course plan date: 2026-11-01

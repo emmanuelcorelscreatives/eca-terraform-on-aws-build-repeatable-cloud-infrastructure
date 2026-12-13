@@ -1,0 +1,129 @@
+Terraform on AWS: Build Repeatable Cloud Infrastructure — Lesson 12: Workshop: Review and Apply a Saved Plan
+Resource: Workshop 12 Saved Plan Review Record
+Purpose: Record the reviewed change, applied saved plan, validation failure, and final steady-state evidence.
+
+WORKSHOP 12 — SAVED PLAN REVIEW RECORD
+
+Repository root: ______________________________
+Date: ______________________________
+
+1. PRE-PLAN CHECKS
+
+Commands:
+terraform fmt -recursive
+terraform fmt -check -recursive
+terraform validate
+
+[ ] Formatting completed.
+[ ] The formatting check passed.
+[ ] Configuration validation passed.
+
+2. MANAGED RESOURCE
+
+Command:
+terraform state list
+
+Tagged managed-resource address:
+____________________________________________________________
+
+Do not record a data source address beginning with "data.".
+
+3. INTENDED CHANGE
+
+File: terraform.tfvars
+Input: owner
+Previous value: learning-team
+Reviewed new value: platform-team
+
+Reason for change:
+____________________________________________________________
+
+4. SAVE AND REVIEW THE PLAN
+
+Commands:
+terraform plan -out="owner-update.tfplan"
+terraform show "owner-update.tfplan"
+
+Saved plan filename: owner-update.tfplan
+
+Review checks:
+[ ] The expected resource address is present.
+[ ] The resource header says it will be updated in place.
+[ ] The resource-level action is "~".
+[ ] The "Owner" tag changes to "platform-team".
+[ ] The plan does not say "must be replaced".
+[ ] The plan does not show the replacement action "-/+".
+[ ] No resource has an unexpected top-level destroy action "-".
+[ ] No unrelated resource change is present.
+[ ] The expected summary is "Plan: 0 to add, 1 to change, 0 to destroy."
+
+Review decision:
+[ ] Approved for apply
+[ ] Rejected; generate and review a new plan
+
+5. APPLY THE REVIEWED ARTIFACT
+
+Command:
+terraform apply "owner-update.tfplan"
+
+Apply result:
+Resources added: ______
+Resources changed: ______
+Resources destroyed: ______
+
+Expected successful result:
+0 added, 1 changed, 0 destroyed
+
+6. VERIFY THE RESOURCE ADDRESS
+
+Command:
+terraform state list
+
+Resource address after apply:
+____________________________________________________________
+
+[ ] The address matches the address recorded before the update.
+
+7. REMOVE THE USED PLAN ARTIFACT
+
+Bash or zsh:
+rm "owner-update.tfplan"
+
+PowerShell:
+Remove-Item "owner-update.tfplan"
+
+[ ] The obsolete saved plan was removed.
+
+8. TEST AN INVALID INPUT
+
+Bash, zsh, or PowerShell:
+terraform plan -var='environment=production'
+
+Windows Command Prompt:
+terraform plan -var="environment=production"
+
+Rejected variable: ______________________________
+Rejected value: ______________________________
+Validation message: ______________________________
+
+[ ] Planning failed because the validation condition rejected the input.
+[ ] No saved plan was produced.
+[ ] No remote infrastructure action was performed.
+
+9. VERIFY THE STEADY STATE
+
+Command:
+terraform plan
+
+[ ] Terraform reported "No changes. Your infrastructure matches the configuration."
+
+FINAL EVIDENCE
+
+[ ] Formatting and validation passed.
+[ ] The tagged resource address was recorded.
+[ ] The update was confirmed as in-place rather than replacement.
+[ ] The reviewed saved plan was applied directly.
+[ ] The invalid input produced the expected validation failure.
+[ ] The final plan reported no changes.
+
+Verified course plan date: 2026-11-01

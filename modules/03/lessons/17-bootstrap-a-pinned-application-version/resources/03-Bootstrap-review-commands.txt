@@ -1,0 +1,12 @@
+Terraform on AWS: Build Repeatable Cloud Infrastructure — Lesson 17: Bootstrap a Pinned Application Version
+Resource: Bootstrap review commands
+Purpose: Validate the configuration and review the exact saved plan before applying it.
+
+terraform fmt -check
+terraform validate
+terraform plan -out=bootstrap.tfplan
+terraform show bootstrap.tfplan
+# Apply only if the displayed actions match the intended change.
+terraform apply bootstrap.tfplan
+
+Verified course plan date: 2026-11-01

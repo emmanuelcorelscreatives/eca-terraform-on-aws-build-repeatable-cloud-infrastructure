@@ -1,0 +1,28 @@
+Terraform on AWS: Build Repeatable Cloud Infrastructure — Lesson 9: Use Variables, Locals and Validation
+Resource: Expression and validation checks
+Purpose: Commands to inspect derived values, test a rejected input, and review a real plan without applying it.
+
+Run from the initialized Terraform root:
+
+terraform fmt
+terraform validate
+terraform console
+
+At the console prompt, enter each expression separately:
+
+var.environment
+local.log_group_name
+local.common_tags
+exit
+
+Test the rejected input; a validation error is expected:
+
+terraform plan -input=false -var="environment=production"
+
+Then inspect the plan using the default environment:
+
+terraform plan -input=false
+
+Read the actual plan before any apply. In particular, compare the proposed log group name with the one already managed; a name change proposes replacement. terraform validate checks the configuration without checking a particular set of supplied input values, whereas terraform plan checks values in the context of that run. ([developer.hashicorp.com](https://developer.hashicorp.com/terraform/cli/commands/validate?utm_source=openai)) terraform console evaluates expressions without applying resource changes. ([developer.hashicorp.com](https://developer.hashicorp.com/terraform/cli/commands/console?utm_source=openai))
+
+Verified course plan date: 2026-11-01

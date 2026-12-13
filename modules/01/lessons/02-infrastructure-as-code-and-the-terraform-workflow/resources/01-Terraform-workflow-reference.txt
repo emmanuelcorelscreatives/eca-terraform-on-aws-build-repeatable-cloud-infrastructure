@@ -1,0 +1,16 @@
+Terraform on AWS: Build Repeatable Cloud Infrastructure — Lesson 2: Infrastructure as Code and the Terraform Workflow
+Resource: Terraform workflow reference
+Purpose: A compact reference for distinguishing preparation, review, real changes, and ownership.
+
+Configuration describes desired infrastructure; it does not create it by itself. The AWS provider lets Terraform communicate with AWS APIs. State records the relationship between Terraform-managed objects and real AWS objects.
+
+terraform init — Prepare a working directory, including required providers and the configured state location.
+terraform fmt — Format configuration files consistently; does not change AWS resources.
+terraform validate — Check configuration syntax and internal consistency; does not prove AWS permissions or successful deployment.
+terraform plan — Compare configuration, state, and normally the current condition of managed remote objects; preview proposed actions without carrying them out.
+terraform apply — Present a plan for approval by default, then request approved changes through the provider and update state as operations proceed.
+terraform destroy — Review and, after approval, remove resources managed in the current Terraform context; it does not delete an entire AWS account.
+
+Before approving a change, check the intended account and environment, read every proposed action, and investigate anything unexpected. A configuration edit is not a deployed change. A direct AWS change does not update your configuration.
+
+Verified course plan date: 2026-11-01

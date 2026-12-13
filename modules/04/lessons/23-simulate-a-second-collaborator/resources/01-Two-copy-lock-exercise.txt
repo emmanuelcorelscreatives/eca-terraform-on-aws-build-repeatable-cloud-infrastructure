@@ -1,0 +1,15 @@
+Terraform on AWS: Build Repeatable Cloud Infrastructure — Lesson 23: Simulate a Second Collaborator
+Resource: Two-copy lock exercise
+Purpose: A compact companion for repeating the controlled lock test without bypassing an active operation.
+
+Before starting: Confirm that both working copies use the same Terraform version, committed provider selections, S3 backend bucket, key, region, and workspace. With S3 native locking enabled, `use_lockfile = true` uses a lock file associated with the state key. ([developer.hashicorp.com](https://developer.hashicorp.com/terraform/language/backend/s3?utm_source=openai))
+
+In the original application root: `git clone . ../terraform-aws-collaborator`. In the new copy: `cd ../terraform-aws-collaborator`, then `terraform init`. A newly cloned working directory needs initialization before normal Terraform operations. ([developer.hashicorp.com](https://developer.hashicorp.com/terraform/cli/commands/init?utm_source=openai))
+
+In both copies: run `terraform workspace show` and `terraform state list`; compare the workspace and managed-resource addresses. The state-list command reads resource addresses from the configured state, including remote state. ([developer.hashicorp.com](https://developer.hashicorp.com/terraform/cli/commands/state/list?utm_source=openai))
+
+Controlled collision: leave `terraform console` open in the original copy. In the collaborator copy, run `terraform plan -lock-timeout=0s` and inspect the actual lock information. The console holds a state lock; a zero-second plan lock timeout fails rather than waiting. ([developer.hashicorp.com](https://developer.hashicorp.com/terraform/cli/commands/console?utm_source=openai))
+
+Safe finish: Check who owns the lock and whether their operation is active. For this exercise, type `exit` in the original console, then retry the plan in the collaborator copy. Do not bypass an active lock with `-lock=false` or routinely use `terraform force-unlock`; unlocking another active operation risks competing writers. ([developer.hashicorp.com](https://developer.hashicorp.com/terraform/language/state/locking?utm_source=openai))
+
+Verified course plan date: 2026-11-01

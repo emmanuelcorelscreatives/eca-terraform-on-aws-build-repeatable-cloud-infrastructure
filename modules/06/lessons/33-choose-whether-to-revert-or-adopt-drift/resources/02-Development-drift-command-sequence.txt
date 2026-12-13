@@ -1,0 +1,34 @@
+Terraform on AWS: Build Repeatable Cloud Infrastructure — Lesson 33: Choose Whether to Revert or Adopt Drift
+Resource: Development drift command sequence
+Purpose: Provide a copyable sequence for inspecting, reviewing, and verifying the development-root change.
+
+From the repository root, check for unrelated edits:
+git status --short
+cd envs/dev
+
+Find the actual VPC address, then run state show with that copied address in shell quotes:
+terraform state list
+terraform state show '<address-copied-from-state-list>'
+
+Inspect what a state-only update would record:
+terraform plan -refresh-only
+
+Only if the refresh-only change has been checked and needs recording:
+terraform apply -refresh-only
+
+See what the configuration would do to the remote resource:
+terraform plan
+
+For a decision to restore the configured value, after any temporary adoption-preview edit has been undone:
+terraform plan -out=drift-revert.tfplan
+terraform show drift-revert.tfplan
+
+Apply only if that saved plan matches the documented decision:
+terraform apply drift-revert.tfplan
+
+Check the same VPC ID and tag in AWS, then verify with a new normal plan:
+terraform plan
+
+Keep drift-revert.tfplan out of version control. Remove the local plan file when it is no longer needed.
+
+Verified course plan date: 2026-11-01

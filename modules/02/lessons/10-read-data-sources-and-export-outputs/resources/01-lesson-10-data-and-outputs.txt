@@ -1,0 +1,50 @@
+Terraform on AWS: Build Repeatable Cloud Infrastructure — Lesson 10: Read Data Sources and Export Outputs
+Resource: lesson-10-data-and-outputs.txt
+Purpose: Provides the exact Terraform configuration and verification commands used in the lesson.
+
+FILE: data.tf
+
+data "aws_caller_identity" "current" {}
+
+FILE: outputs.tf
+
+output "aws_account_id" {
+  description = "AWS account ID used by this Terraform root."
+  value       = data.aws_caller_identity.current.account_id
+}
+
+output "aws_caller_arn" {
+  description = "ARN of the AWS identity used by this Terraform root."
+  value       = data.aws_caller_identity.current.arn
+  sensitive   = true
+}
+
+COMMANDS
+
+terraform fmt
+terraform validate
+terraform plan
+terraform apply
+terraform output
+terraform output -raw aws_account_id
+terraform state list data.aws_caller_identity.current
+
+EXPECTED CHECKS
+
+- Validation reports that the configuration is valid.
+- The plan reads data.aws_caller_identity.current.
+- The plan proposes output changes but no managed AWS resource creation, update or destruction for this lesson's change.
+- The apply summary reports zero managed resources added, changed or destroyed.
+- terraform output displays aws_account_id and suppresses aws_caller_arn in the combined display.
+- terraform output -raw aws_account_id prints the authorized AWS account ID as a plain value.
+- terraform state list data.aws_caller_identity.current returns data.aws_caller_identity.current.
+
+STATE AND OWNERSHIP NOTES
+
+- A data source reads external information; it does not manage that object's lifecycle.
+- Root output values are stored in Terraform state after apply.
+- sensitive = true changes routine display behavior but does not encrypt the value or keep it out of state.
+- Named, raw or JSON output queries may reveal sensitive values.
+- Keep Terraform state excluded from version control and limit who can access it.
+
+Verified course plan date: 2026-11-01

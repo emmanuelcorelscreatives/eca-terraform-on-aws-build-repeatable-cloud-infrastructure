@@ -1,0 +1,43 @@
+Terraform on AWS: Build Repeatable Cloud Infrastructure — Lesson 17: Bootstrap a Pinned Application Version
+Resource: Example first-boot template
+Purpose: A complete example for the supplied application's single-executable Linux artifact; the executable path and service arguments must match its documented runtime.
+
+#!/bin/bash
+set -euo pipefail
+
+APP_VERSION='${version}'
+ARTIFACT_URL='${url}'
+ARTIFACT_SHA256='${sha256}'
+
+dnf install -y curl
+tmp=$(mktemp)
+trap 'rm -f "$tmp"' EXIT
+curl -fL --retry 3 --proto '=https' --tlsv1.2 "$ARTIFACT_URL" -o "$tmp"
+printf '%s  %s\n' "$ARTIFACT_SHA256" "$tmp" | sha256sum -c -
+
+id -u labapp >/dev/null 2>&1 || useradd --system --no-create-home --shell /sbin/nologin labapp
+install -d -m 0755 /opt/lab-app
+install -m 0755 -o root -g root "$tmp" /opt/lab-app/app
+printf '%s\n' "$APP_VERSION" > /opt/lab-app/VERSION
+
+cat > /etc/systemd/system/lab-app.service <<'UNIT'
+[Unit]
+Description=Lab application
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=labapp
+Group=labapp
+ExecStart=/opt/lab-app/app
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
+UNIT
+
+systemctl daemon-reload
+systemctl enable --now lab-app.service
+
+Verified course plan date: 2026-11-01

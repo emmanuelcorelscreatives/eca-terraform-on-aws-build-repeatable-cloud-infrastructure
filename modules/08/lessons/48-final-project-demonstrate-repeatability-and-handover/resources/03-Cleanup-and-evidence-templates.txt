@@ -1,0 +1,11 @@
+Terraform on AWS: Build Repeatable Cloud Infrastructure — Lesson 48: Final Project: Demonstrate Repeatability and Handover
+Resource: Cleanup and evidence templates
+Purpose: Connect reviewed destruction, live inventory, and backend disposition to inspectable records.
+
+EVIDENCE INDEX: For every row record claim | environment | repository commit | UTC date | evidence location and access path | reviewer or operator | conclusion. Required rows: clean-checkout deployment and health for each environment; no-change plans; module address migration and reviewed plan; ordinary change reviews; state-lock conflict and recovery notes; development-only change and staging-unaffected plan; drift observation, decision and stable plan; reviewed destroy plan, execution and final AWS inventory for each environment; backend retention or retirement approval. Use actual records, not expected outcomes. Retain committed `moved` blocks as the project’s migration history; Terraform uses them to associate old and new addresses without treating the address change itself as a destroy-and-create operation. ([developer.hashicorp.com](https://developer.hashicorp.com/terraform/language/modules/develop/refactoring?utm_source=openai))
+
+CLEANUP, separately for development and staging: environment [ ]; authorized account and region [ ]; root [ ]; state key [ ]; pre-destroy inventory [ ]; reviewed destroy-plan reference [ ]; approver [ ]; execution reference [ ]; post-destroy AWS inventory [ ]; leftovers, owners and actions [ ]. Review the destroy plan before execution; `terraform plan -destroy` proposes destruction without performing it. ([developer.hashicorp.com](https://developer.hashicorp.com/terraform/cli/commands/plan?utm_source=openai))
+
+BACKEND DECISION: retained [ ] or approved retirement [ ]; named owner [ ]; access owner [ ]; storage-cost rationale [ ]; retention period [ ]; next review date [ ]; retirement approver and evidence, if applicable [ ]. For a versioned S3 bucket, account for object versions in a retirement decision: an ordinary delete can create a delete marker while retaining older versions. ([docs.aws.amazon.com](https://docs.aws.amazon.com/AmazonS3/latest/userguide/DeletingObjectVersions.html?utm_source=openai))
+
+Verified course plan date: 2026-11-01

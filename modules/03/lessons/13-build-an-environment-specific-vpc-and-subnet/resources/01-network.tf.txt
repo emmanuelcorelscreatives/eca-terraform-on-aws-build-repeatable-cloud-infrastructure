@@ -1,0 +1,26 @@
+Terraform on AWS: Build Repeatable Cloud Infrastructure — Lesson 13: Build an Environment-Specific VPC and Subnet
+Resource: network.tf
+Purpose: The complete development VPC and subnet configuration to add to the existing Terraform root.
+
+resource "aws_vpc" "dev" {
+  cidr_block = "10.42.0.0/16"
+
+  tags = {
+    Name        = "terraform-lab-dev-vpc"
+    Environment = "dev"
+    Project     = "terraform-aws-lab"
+  }
+}
+
+resource "aws_subnet" "app" {
+  vpc_id     = aws_vpc.dev.id
+  cidr_block = "10.42.1.0/24"
+
+  tags = {
+    Name        = "terraform-lab-dev-app-subnet"
+    Environment = "dev"
+    Project     = "terraform-aws-lab"
+  }
+}
+
+Verified course plan date: 2026-11-01

@@ -1,0 +1,50 @@
+Terraform on AWS: Build Repeatable Cloud Infrastructure — Lesson 45: Prove Change and Drift Handling
+Resource: change-and-drift-commands
+Purpose: Provide the ordered Bash command sequence used in the demonstration; resource addresses and identifiers must come from actual output.
+
+# Run from the repository root in a Bash shell.
+terraform -chdir=envs/dev state list
+terraform -chdir=envs/staging state list
+terraform -chdir=envs/dev plan -detailed-exitcode -no-color
+echo $?
+terraform -chdir=envs/staging plan -detailed-exitcode -no-color
+echo $?
+
+# Edit the development tag input; inspect the real diff.
+git diff --
+terraform -chdir=envs/dev plan -out=dev-change.tfplan
+terraform -chdir=envs/dev show -no-color dev-change.tfplan
+terraform -chdir=envs/staging plan -detailed-exitcode -no-color
+echo $?
+# Apply only if the saved development plan is approved and staging is unchanged.
+terraform -chdir=envs/dev apply dev-change.tfplan
+terraform -chdir=envs/dev plan -detailed-exitcode -no-color
+echo $?
+terraform -chdir=envs/staging plan -detailed-exitcode -no-color
+echo $?
+
+# Copy the actual development VPC address returned by state list into state show.
+terraform -chdir=envs/dev state list
+# terraform -chdir=envs/dev state show '<actual VPC resource address>'
+aws sts get-caller-identity
+aws configure list
+# After inspecting state, set DEV_VPC_ID to that actual VPC id in your shell.
+# DEV_VPC_ID='<actual development VPC id>'
+aws ec2 describe-vpcs --vpc-ids "$DEV_VPC_ID" --query 'Vpcs[0].Tags'
+aws ec2 create-tags --resources "$DEV_VPC_ID" --tags Key=change_marker,Value=outside-45
+aws ec2 describe-vpcs --vpc-ids "$DEV_VPC_ID" --query 'Vpcs[0].Tags'
+terraform -chdir=envs/dev plan -out=dev-revert.tfplan
+terraform -chdir=envs/dev show -no-color dev-revert.tfplan
+# Document and review the revert decision before applying.
+terraform -chdir=envs/dev apply dev-revert.tfplan
+aws ec2 describe-vpcs --vpc-ids "$DEV_VPC_ID" --query 'Vpcs[0].Tags'
+terraform -chdir=envs/dev plan -detailed-exitcode -no-color
+echo $?
+terraform -chdir=envs/staging plan -detailed-exitcode -no-color
+echo $?
+
+# A detailed plan exit code of 0 means no changes; 1 means an error; 2 means changes.
+# In PowerShell, inspect $LASTEXITCODE immediately after each plan instead of echo $? .
+# Keep saved *.tfplan files and state contents out of Git.
+
+Verified course plan date: 2026-11-01

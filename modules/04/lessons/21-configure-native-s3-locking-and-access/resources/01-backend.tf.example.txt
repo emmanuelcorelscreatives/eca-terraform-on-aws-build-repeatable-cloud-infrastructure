@@ -1,0 +1,15 @@
+Terraform on AWS: Build Repeatable Cloud Infrastructure — Lesson 21: Configure Native S3 Locking and Access
+Resource: backend.tf.example
+Purpose: Copyable application-root S3 backend example; substitute the dedicated bucket name and its region before use.
+
+terraform {
+  backend "s3" {
+    bucket       = "example-terraform-state-bucket"
+    key          = "application/terraform.tfstate"
+    region       = "us-east-1"
+    use_lockfile = true
+  }
+}
+
+
+Verified course plan date: 2026-11-01

@@ -1,0 +1,11 @@
+Terraform on AWS: Build Repeatable Cloud Infrastructure — Lesson 27: Refactor Without Recreating Resources
+Resource: Address migration review
+Purpose: Compare the existing environment’s ownership before and after the module refactor.
+
+Prerequisite: identify whether you are following an earlier existing lab or the clean-checkout reference. The clean-checkout roots have no previous ownership: do not add a moved block to them.
+
+Offline paper exercise: assume the same VPC definition is moved from aws_vpc.lab into a child whose calling label is app_environment. Write the one mapping on paper: from aws_vpc.lab, to module.app_environment.aws_vpc.lab. Repeat for hypothetical aws_instance.app. Check the module call label, resource name and any keyed instance address. This is an address exercise, not evidence of state migration. Do not paste these mappings over the earlier real lab; actual addresses and the equivalent resource definitions must be independently established.
+
+For a separately authorized existing-lab review, retain the original account, region, key and inputs and require a known inventory and approved recovery path. Stop on an unexpected create, delete, replacement, update or changed ownership. Moving directories, changing keys and changing inputs are different decisions. Next, inspect the two finished roots without assuming they take over your old inventory.
+
+Saved course plan: 2026-11-01. Offline reference adaptation: 2026-12-12.

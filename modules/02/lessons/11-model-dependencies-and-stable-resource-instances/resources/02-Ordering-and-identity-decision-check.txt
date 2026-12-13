@@ -1,0 +1,11 @@
+Terraform on AWS: Build Repeatable Cloud Infrastructure — Lesson 11: Model Dependencies and Stable Resource Instances
+Resource: Ordering and identity decision check
+Purpose: A short reference for choosing references, explicit dependencies, count, and for_each.
+
+□ Does one resource argument use another resource’s value? Keep the reference; Terraform can infer that dependency. ([developer.hashicorp.com](https://developer.hashicorp.com/terraform/language/resources/configure?utm_source=openai))
+□ Is there a necessary ordering relationship with no usable value reference? Consider depends_on for that hidden relationship, and keep its scope narrow. ([developer.hashicorp.com](https://developer.hashicorp.com/terraform/language/meta-arguments/depends_on?utm_source=openai))
+□ Are the instances nearly identical and identified only by their number? Consider count; its addresses use numeric indexes. ([developer.hashicorp.com](https://developer.hashicorp.com/terraform/language/meta-arguments/count?utm_source=openai))
+□ Do instances have meaningful, durable names? Consider for_each with known map keys or set members; its addresses use those keys. ([developer.hashicorp.com](https://developer.hashicorp.com/terraform/language/meta-arguments/for_each?utm_source=openai))
+□ Before changing an ordered list used with count, compare the old and new value at every index. A shifted value can change an existing instance; whether that change updates or replaces it depends on the resource and argument. ([developer.hashicorp.com](https://developer.hashicorp.com/terraform/language/meta-arguments/count?utm_source=openai))
+
+Verified course plan date: 2026-11-01

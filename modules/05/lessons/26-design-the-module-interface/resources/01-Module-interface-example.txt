@@ -1,0 +1,9 @@
+Terraform on AWS: Build Repeatable Cloud Infrastructure — Lesson 26: Design the Module Interface
+Resource: Module interface example
+Purpose: Copyable example of the child module’s input declarations, output declarations, and README; use the resource labels already present in the module.
+
+Open modules/app_environment/{variables.tf,outputs.tf,README.md} in the reference checkout. The lesson recording uses modules/application as an example path; do not create a second implementation. The reference accepts environment (dev/staging), lab_id, canonical IPv4 /16, approved client IPv4 /32, pinned AMI, compatible instance_type, and a manifest-listed app_version. It derives the subnet with cidrsubnet(vpc_cidr, 8, 1), so there is no subnet_cidr input. Optional lab_note defaults to baseline; it is an EC2-only teaching tag, not a credential or isolation boundary.
+
+Exercise: start with 10.42.0.0/16 and trace vpc_id, subnet_id, instance_id, app_public_ip and health_url through the module. Expected: 10.42.1.0/24; a URL points to port 3000 and /health, but an output cannot prove the app is serving. The mock tests reject world ingress, latest and a noncanonical range without contacting AWS. Next, review what an address changes even if the same configuration and inputs are preserved.
+
+Saved course plan: 2026-11-01. Offline reference adaptation: 2026-12-12.

@@ -1,0 +1,64 @@
+Terraform on AWS: Build Repeatable Cloud Infrastructure — Lesson 34: Import an Existing Lab Resource
+Resource: Single-bucket declarative import worksheet
+Purpose: Record the supplied bucket's identity, existing owner check, matching configuration, plan decision, and post-import verification.
+
+Use only a supplied, authorized general-purpose S3 lab bucket that is not the state bucket or an application bucket.
+
+Record before editing:
+- Supplied bucket name: __________
+- Authorized AWS account ID: __________
+- Bucket region reported by the bucket check: __________
+- Development provider region: __________
+- Existing bucket tags, or confirmed no tag set: __________
+- States checked, including development, staging, backend bootstrap, and any other relevant lab state: __________
+- Result of comparing every existing S3 bucket state entry's ID with the supplied name: __________
+
+Run the identity and bucket checks after replacing the quoted placeholders with real values:
+aws sts get-caller-identity
+aws s3api head-bucket --bucket "REPLACE_WITH_SUPPLIED_BUCKET_NAME" --expected-bucket-owner "REPLACE_WITH_AUTHORIZED_ACCOUNT_ID" --query BucketRegion --output text
+aws s3api get-bucket-tagging --bucket "REPLACE_WITH_SUPPLIED_BUCKET_NAME" --expected-bucket-owner "REPLACE_WITH_AUTHORIZED_ACCOUNT_ID"
+terraform -chdir=envs/dev state list
+terraform -chdir=envs/staging state list
+Run terraform state list in the actual backend-bootstrap root and inspect any existing bucket entries with terraform state show ADDRESS. Stop if another state already manages this bucket. If get-bucket-tagging reports NoSuchTagSet, use an empty tag map; resolve any other access error before planning.
+
+Add these declarations to the development root's variables.tf:
+variable "import_bucket_name" {
+  description = "Exact name of the supplied development lab bucket."
+  type        = string
+}
+
+variable "import_bucket_tags" {
+  description = "Existing tags observed on the supplied lab bucket."
+  type        = map(string)
+}
+
+Add envs/dev/import.auto.tfvars, replacing the placeholder with the actual supplied name and filling in the real observed tags:
+import_bucket_name = "REPLACE_WITH_SUPPLIED_BUCKET_NAME"
+import_bucket_tags = {}
+
+Add envs/dev/import.tf:
+resource "aws_s3_bucket" "supplied_lab" {
+  bucket = var.import_bucket_name
+  tags   = var.import_bucket_tags
+}
+
+import {
+  to = aws_s3_bucket.supplied_lab
+  id = var.import_bucket_name
+}
+
+Run from the repository root:
+terraform -chdir=envs/dev init
+terraform -chdir=envs/dev validate
+terraform -chdir=envs/dev plan -out=import.tfplan
+
+Plan decision: Does the plan import exactly the intended bucket? __________ Does it propose any update, replacement, addition, or destruction you did not approve? __________ If it does, correct the configuration and make a fresh saved plan before proceeding. Keep saved plan files out of Git.
+
+Only after accepting the final saved plan:
+terraform -chdir=envs/dev apply import.tfplan
+terraform -chdir=envs/dev state show aws_s3_bucket.supplied_lab
+terraform -chdir=envs/dev plan
+
+Record the state ID: __________ Final plan result: __________ Intended single state owner: __________
+
+Verified course plan date: 2026-11-01

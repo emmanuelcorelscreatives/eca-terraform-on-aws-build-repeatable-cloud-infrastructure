@@ -1,0 +1,48 @@
+Terraform on AWS: Build Repeatable Cloud Infrastructure — Lesson 45: Prove Change and Drift Handling
+Resource: change-and-drift-evidence
+Purpose: Record the observed environment-isolation and drift-reconciliation evidence without storing state or saved plan files.
+
+Change and drift evidence
+
+Repository revision: __________
+AWS account identifier, recorded in approved lab documentation: __________
+AWS region: __________
+Development S3 backend bucket and key: __________ / __________
+Staging S3 backend bucket and key: __________ / __________
+Distinct backend keys confirmed: __________
+Development VPC Terraform address: __________
+Development VPC id: __________
+
+Baseline, before edits:
+Development plan observation and exit code: __________
+Staging plan observation and exit code: __________
+
+Development-only change:
+Input changed: extra_tags.change_marker = dev-45
+Shared module change, if needed to expose the input: __________
+Other intended resource changes: none
+Development saved plan, reviewed resource address and action: __________
+Unexpected changes or replacements found: __________
+Staging pre-apply plan observation and exit code: __________
+Development apply observation: __________
+Development post-apply plan observation and exit code: __________
+Staging post-apply plan observation and exit code: __________
+
+Controlled drift:
+Development configuration value: dev-45
+Terraform state value before drift plan: __________
+AWS value before out-of-band edit: __________
+Out-of-band edit made to development VPC: change_marker = outside-45
+AWS value after edit: __________
+Drift plan notice and proposed action, copied or summarized from actual output: __________
+Decision: revert / adopt (circle one)
+Decision reason and reviewer: __________
+Reviewed saved plan filename: __________
+Apply observation: __________
+AWS value after reconciliation: __________
+Final development plan observation and exit code: __________
+Final staging plan observation and exit code: __________
+
+Keep both environments deployed. Store only appropriately redacted observations here; do not attach state files or saved plans to the repository.
+
+Verified course plan date: 2026-11-01

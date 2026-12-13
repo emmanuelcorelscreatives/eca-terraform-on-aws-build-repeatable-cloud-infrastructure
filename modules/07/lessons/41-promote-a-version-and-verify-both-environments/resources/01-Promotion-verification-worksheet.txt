@@ -1,0 +1,38 @@
+Terraform on AWS: Build Repeatable Cloud Infrastructure — Lesson 41: Promote a Version and Verify Both Environments
+Resource: Promotion verification worksheet
+Purpose: Record the chosen artifact and the independent evidence for each environment.
+
+Selected release version: __________
+Matching artifact digest, if used: __________
+Release metadata location: __________
+
+Development
+Version input file and name: __________
+Saved plan: dev.tfplan
+Reviewed instance action and artifact identity: __________
+Apply completion: __________
+Endpoint output name and observed address: __________
+Documented health path: __________
+Health response or status: __________
+Observed running version and where it was reported: __________
+Ready to promote? __________
+
+Staging
+Version input file and name: __________
+Version and digest match tested development release? __________
+Saved plan: staging.tfplan
+Reviewed instance action and artifact identity: __________
+Apply completion: __________
+Endpoint output name and observed address: __________
+Documented health path: __________
+Health response or status: __________
+Observed running version and where it was reported: __________
+
+Final comparison
+Selected release version: __________
+Development observed version: __________
+Staging observed version: __________
+Both independent health checks passed? __________
+If any check failed, leave promotion marked incomplete and record the observed failure: __________
+
+Verified course plan date: 2026-11-01

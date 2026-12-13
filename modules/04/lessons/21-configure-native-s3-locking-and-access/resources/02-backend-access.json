@@ -1,0 +1,45 @@
+Terraform on AWS: Build Repeatable Cloud Infrastructure — Lesson 21: Configure Native S3 Locking and Access
+Resource: backend-access.json
+Purpose: Copyable identity-policy example that separates bucket listing, state-object access, and lock-object access. Replace the example bucket and, if changed, every occurrence of the application key before attaching it to the approved backend-running identity.
+
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ListApplicationStateKeys",
+      "Effect": "Allow",
+      "Action": "s3:ListBucket",
+      "Resource": "arn:aws:s3:::example-terraform-state-bucket",
+      "Condition": {
+        "StringLike": {
+          "s3:prefix": [
+            "application/terraform.tfstate",
+            "application/terraform.tfstate.tflock"
+          ]
+        }
+      }
+    },
+    {
+      "Sid": "ReadWriteApplicationState",
+      "Effect": "Allow",
+      "Action": [
+        "s3:GetObject",
+        "s3:PutObject"
+      ],
+      "Resource": "arn:aws:s3:::example-terraform-state-bucket/application/terraform.tfstate"
+    },
+    {
+      "Sid": "ReadWriteDeleteApplicationLock",
+      "Effect": "Allow",
+      "Action": [
+        "s3:GetObject",
+        "s3:PutObject",
+        "s3:DeleteObject"
+      ],
+      "Resource": "arn:aws:s3:::example-terraform-state-bucket/application/terraform.tfstate.tflock"
+    }
+  ]
+}
+
+
+Verified course plan date: 2026-11-01

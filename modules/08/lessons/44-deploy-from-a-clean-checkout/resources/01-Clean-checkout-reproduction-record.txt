@@ -1,0 +1,40 @@
+Terraform on AWS: Build Repeatable Cloud Infrastructure — Lesson 44: Deploy from a Clean Checkout
+Resource: Clean-checkout reproduction record
+Purpose: Capture the evidence needed to repeat and assess both deployments without storing sensitive plans in the repository.
+
+Repository address: __________
+Checked-out commit: __________
+Terraform version: __________
+AWS CLI version: __________
+Approved AWS account and role, recorded in an access-controlled location: __________
+AWS region: __________
+Existing state bucket: __________
+Development state key: __________
+Staging state key: __________
+Confirm the two keys differ: yes / no
+
+DEVELOPMENT
+Root: envs/dev
+Formatting check result: __________
+Validation result: __________
+Reviewed saved-plan actions and intended application version: __________
+Apply result: __________
+Redacted endpoint and environment outputs: __________
+Health request status and redacted response: __________
+Response environment and version match intended inputs: yes / no
+Final normal plan exit code: __________
+
+STAGING
+Root: envs/staging
+Formatting check result: __________
+Validation result: __________
+Reviewed saved-plan actions and intended application version: __________
+Apply result: __________
+Redacted endpoint and environment outputs: __________
+Health request status and redacted response: __________
+Response environment and version match intended inputs: yes / no
+Final normal plan exit code: __________
+
+Completion check: Each health response matches its own environment and intended version; each final normal plan exits zero. Store evidence under approved access controls, redact identifiers before sharing, and delete the temporary saved plans when finished. If a root needs an explicit variable file, use the same documented file for its saved plan and final no-change plan.
+
+Verified course plan date: 2026-11-01

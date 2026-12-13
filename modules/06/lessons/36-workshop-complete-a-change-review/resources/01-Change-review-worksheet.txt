@@ -1,0 +1,72 @@
+Terraform on AWS: Build Repeatable Cloud Infrastructure — Lesson 36: Workshop: Complete a Change Review
+Resource: Change-review worksheet
+Purpose: Record and submit evidence-based decisions for the three workshop scenarios and the two earlier exercises.
+
+CHANGE-REVIEW WORKSHEET
+
+Use actual plan and exercise evidence. Write ‘not yet observed’ rather than guessing a result. Do not paste credentials, full state, or sensitive plan values.
+
+1. NORMAL CHANGE
+Requested change:
+Environment and root:
+Resource address or addresses:
+Cause — what requested configuration edit explains each action?
+Observed plan actions and relevant before/after attributes:
+Impact — resources, dependencies, interruption risk, and environment boundary:
+Decision — proceed or hold, with condition or unresolved question:
+Expected result if approved:
+Verification evidence — actual post-change observation and subsequent plan, when performed:
+Evidence location or protected reference:
+
+2. CONTROLLED DRIFT
+Environment and root:
+Affected resource address and attribute:
+Configuration value:
+Prior state value:
+Observed live value:
+Cause — what out-of-band action produced the difference?
+Impact, including any access or security effect:
+Decision — explicitly REVERT or ADOPT:
+Which value becomes authoritative, and who authorized that decision?
+Expected result after reconciliation:
+Verification evidence — result of a normal plan after reconciliation:
+If that plan still proposes actions, list them and keep this review open:
+Evidence location or protected reference:
+
+3. UNEXPECTED REPLACEMENT
+Environment and root:
+Resource address:
+Requested change:
+Observed replacement action, causative attribute, and before/after values:
+Cause — confirmed explanation or question still under investigation:
+Impact — dependent resources, endpoint changes, and availability risk:
+Decision — HOLD unless cause and impact have been resolved and approved:
+Expected result — corrected plan or explicit conditions for an approved replacement:
+Verification evidence and unresolved questions:
+Evidence location or protected reference:
+
+IMPORT EXERCISE NOTES
+Existing cloud identifier:
+One Terraform ownership address:
+How configuration was checked against intended live settings:
+Actions observed in the import review plan:
+Unexpected actions, if any, and disposition:
+Post-import ownership and plan evidence, if performed:
+
+PARTIAL-APPLY RECOVERY NOTES
+Actions confirmed completed:
+Action that failed and observed error:
+Addresses still owned in state:
+Live objects confirmed through inventory:
+Actions in the new plan:
+Decision and evidence that supports it:
+
+FINAL REVIEW
+[ ] Every record names its environment, addresses, cause, impact, decision, expected result, and evidence.
+[ ] A development plan containing unexpected staging objects is stopped and investigated.
+[ ] Drift has an explicit revert-or-adopt decision and a stable normal plan after reconciliation.
+[ ] An unexplained replacement remains on hold.
+[ ] Import and partial-apply notes are attached.
+[ ] Sensitive plan files and state values are not copied into the submission.
+
+Verified course plan date: 2026-11-01

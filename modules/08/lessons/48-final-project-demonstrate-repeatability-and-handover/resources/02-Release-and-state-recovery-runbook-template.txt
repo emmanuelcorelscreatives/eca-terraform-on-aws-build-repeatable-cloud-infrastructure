@@ -1,0 +1,14 @@
+Terraform on AWS: Build Repeatable Cloud Infrastructure — Lesson 48: Final Project: Demonstrate Repeatability and Handover
+Resource: Release and state-recovery runbook template
+Purpose: Provide fillable operating instructions without pretending that a deployment has occurred.
+
+RELEASE
+1. Record operator, UTC date, repository commit, approved account, region, spending approval, and pinned application version. Confirm the active identity with `aws sts get-caller-identity`; compare its account with the approved account. Confirm the configured region and backend key for the selected root.
+2. For development, use `envs/dev`: initialize, produce a plan, inspect its proposed actions and any replacement, and record reviewer and decision. Keep a saved binary plan only in the approved protected location. Apply only the approved plan according to the established team process. Record the apply reference, endpoint, approved-client health check and expected response, and final no-change plan.
+3. Repeat step 2 for `envs/staging` using its own state key and approval. Confirm the promoted artifact version matches the approved development version. Never use a development plan as staging approval.
+4. Evidence fields per environment: commit [ ]; account and region [ ]; backend key [ ]; plan reference [ ]; reviewer and approval [ ]; apply record [ ]; health record and criteria [ ]; no-change plan [ ].
+
+STATE ACCESS AND RECOVERY
+Backend owner and contact [ ]. Authorized access path [ ]. Development key [ ]. Staging key [ ]. Independent bootstrap-state location and owner [ ]. S3 lockfile setting in backend configuration: `use_lockfile = true`. If a lock is reported, identify the active run and its owner; coordinate rather than clearing the lock for convenience. For a proposed recovery, record candidate state version [ ], current live-resource inventory [ ], differences [ ], recovery decision [ ], approver [ ], and post-decision plan [ ]. Restrict access to state and saved plans because they can contain sensitive values. HashiCorp documents S3 lockfile support and the sensitivity of saved plans. ([developer.hashicorp.com](https://developer.hashicorp.com/terraform/language/backend/s3?utm_source=openai))
+
+Verified course plan date: 2026-11-01

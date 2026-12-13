@@ -1,0 +1,53 @@
+Terraform on AWS: Build Repeatable Cloud Infrastructure — Lesson 5: Install the Tools and Start the Repository
+Resource: lesson-05-command-sheet.txt
+Purpose: Provides the complete command sequence for verifying the tools, initializing the repository, generating the dependency lock file, testing exclusions, and creating the first commit.
+
+TOOL VERIFICATION
+
+terraform version
+aws --version
+git --version
+
+Expected requirements:
+- Terraform CLI >= 1.10.0 and < 2.0.0
+- AWS CLI v2
+- Git 2.x
+
+Official installation pages:
+- developer.hashicorp.com/terraform/install
+- docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html
+- git-scm.com/install
+
+REPOSITORY CREATION
+
+mkdir terraform-aws-repeatable-infra
+cd terraform-aws-repeatable-infra
+git init -b main
+git status
+
+After creating README.md, versions.tf, and .gitignore:
+
+terraform fmt
+terraform init
+terraform validate
+
+git check-ignore -v --no-index .terraform/ terraform.tfstate dev.tfplan secrets.auto.tfvars .aws/credentials
+
+git status --short
+git add .gitignore .terraform.lock.hcl README.md versions.tf
+git status --short
+git diff --cached --check
+git diff --cached --stat
+git commit -m "Initialize Terraform repository"
+git status --short
+git log --oneline -1
+
+SUCCESS CHECKS
+
+- terraform validate reports: Success! The configuration is valid.
+- .terraform/ is ignored.
+- .terraform.lock.hcl is staged and committed.
+- Credentials, state, sensitive variable files, and saved plans are ignored.
+- git status --short is empty after the commit.
+
+Verified course plan date: 2026-11-01

@@ -1,0 +1,70 @@
+Terraform on AWS: Build Repeatable Cloud Infrastructure — Lesson 42: Workshop: Run the Team Change Process
+Resource: Linux release command sequence
+Purpose: Provide the exact root-relative command order for the demonstrated saved-plan and apply workflow.
+
+Run from the repository root on Linux, using the repository’s existing authorized AWS access. Substitute the protected default branch name if it is not main. Enter health URLs from the respective documented Terraform outputs; never use one environment’s endpoint as the other’s.
+
+Propose and check:
+git switch -c release/team-change
+# Edit the repository’s existing version and integrity inputs for both roots.
+terraform fmt -check -recursive
+terraform -chdir=envs/dev validate
+terraform -chdir=envs/staging validate
+git diff --check
+git diff -- envs/dev envs/staging
+git add envs/dev envs/staging
+git commit -m 'Promote approved application version'
+git push -u origin release/team-change
+git rev-parse HEAD
+# Open the pull request; inspect Files changed and Checks; obtain review and merge.
+
+Merged checkout and preflight:
+git switch main
+git pull --ff-only
+git rev-parse HEAD
+git status --short
+terraform fmt -check -recursive
+terraform -chdir=envs/dev init -input=false -lockfile=readonly
+terraform -chdir=envs/staging init -input=false -lockfile=readonly
+terraform -chdir=envs/dev validate
+terraform -chdir=envs/staging validate
+aws sts get-caller-identity
+# Check the region and backend locations through the repository’s existing access path.
+git check-ignore envs/dev/release.tfplan envs/staging/release.tfplan
+
+Development; review and record the saved-plan digest before apply:
+terraform -chdir=envs/dev plan -input=false -lock-timeout=5m -out=release.tfplan
+terraform -chdir=envs/dev show -no-color release.tfplan
+sha256sum envs/dev/release.tfplan
+git rev-parse HEAD
+git status --short
+sha256sum envs/dev/release.tfplan
+terraform -chdir=envs/dev apply -input=false -lock-timeout=5m release.tfplan
+terraform -chdir=envs/dev output
+# Set DEV_HEALTH_URL to the documented development health URL from the approved client.
+curl --fail --silent --show-error --output /dev/null --write-out '%{http_code}\n' "$DEV_HEALTH_URL"
+# Run the application’s documented version-response check.
+terraform -chdir=envs/dev plan -input=false -detailed-exitcode
+# Exit code 0 means no changes; 1 means error; 2 means changes. Record the observed result.
+
+Only after development health passes, staging; review and record its distinct digest:
+git rev-parse HEAD
+terraform -chdir=envs/staging plan -input=false -lock-timeout=5m -out=release.tfplan
+terraform -chdir=envs/staging show -no-color release.tfplan
+sha256sum envs/staging/release.tfplan
+# Obtain staging-specific approval. Recheck before apply.
+git rev-parse HEAD
+sha256sum envs/staging/release.tfplan
+terraform -chdir=envs/staging apply -input=false -lock-timeout=5m release.tfplan
+terraform -chdir=envs/staging output
+# Set STAGING_HEALTH_URL to the documented staging health URL from the approved client.
+curl --fail --silent --show-error --output /dev/null --write-out '%{http_code}\n' "$STAGING_HEALTH_URL"
+# Run the same documented version-response check.
+terraform -chdir=envs/staging plan -input=false -detailed-exitcode
+git status --short
+# After the restricted evidence record is complete and retention permits:
+rm envs/dev/release.tfplan envs/staging/release.tfplan
+
+On macOS, use shasum -a 256 in place of sha256sum. On Windows PowerShell, use Get-FileHash with -Algorithm SHA256 and use the shell-appropriate file-removal command. Keep the commit, environment, review, and digest comparisons unchanged.
+
+Verified course plan date: 2026-11-01

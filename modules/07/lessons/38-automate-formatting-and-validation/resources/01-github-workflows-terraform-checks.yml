@@ -1,0 +1,44 @@
+Terraform on AWS: Build Repeatable Cloud Infrastructure — Lesson 38: Automate Formatting and Validation
+Resource: .github/workflows/terraform-checks.yml
+Purpose: Complete minimal GitHub Actions workflow for formatting and validating the development and staging Terraform roots. Set terraform_version to the version supported by the repository before using it.
+
+name: Terraform checks
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  static-checks:
+    name: Static checks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Install Terraform
+        uses: hashicorp/setup-terraform@v4
+        with:
+          terraform_version: '1.14.6'
+
+      - name: Check formatting
+        run: terraform fmt -check -recursive
+
+      - name: Initialize development
+        run: terraform -chdir=envs/dev init -backend=false -input=false -lockfile=readonly
+
+      - name: Validate development
+        run: terraform -chdir=envs/dev validate -no-color
+
+      - name: Initialize staging
+        run: terraform -chdir=envs/staging init -backend=false -input=false -lockfile=readonly
+
+      - name: Validate staging
+        run: terraform -chdir=envs/staging validate -no-color
+
+
+Verified course plan date: 2026-11-01

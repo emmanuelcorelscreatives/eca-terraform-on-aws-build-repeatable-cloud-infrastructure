@@ -1,0 +1,10 @@
+{
+  "1.0.0": {
+    "file": "health-1.0.0.py",
+    "sha256": "59b30ace4da174a42cce91e069652db8b8ca758c33ab51b8298dcaf1aa2a83aa"
+  },
+  "1.1.0": {
+    "file": "health-1.1.0.py",
+    "sha256": "c62b66204a2e803bec049fe69a730d984d0842e72d4775426d3e2a2f15749f35"
+  }
+}

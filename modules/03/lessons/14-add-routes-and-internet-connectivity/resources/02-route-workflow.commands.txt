@@ -1,0 +1,17 @@
+Terraform on AWS: Build Repeatable Cloud Infrastructure — Lesson 14: Add Routes and Internet Connectivity
+Resource: route-workflow.commands
+Purpose: Run, review, apply, and inspect the routing change from the Terraform repository root.
+
+terraform fmt
+terraform validate
+terraform plan -out=route.tfplan
+terraform show route.tfplan
+terraform apply route.tfplan
+terraform plan
+terraform state show aws_internet_gateway.lab
+terraform state show aws_route_table.public
+terraform state show aws_route.internet_ipv4
+terraform state show aws_route_table_association.public
+
+
+Verified course plan date: 2026-11-01

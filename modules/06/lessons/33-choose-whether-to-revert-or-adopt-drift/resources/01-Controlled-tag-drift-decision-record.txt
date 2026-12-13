@@ -1,0 +1,23 @@
+Terraform on AWS: Build Repeatable Cloud Infrastructure — Lesson 33: Choose Whether to Revert or Adopt Drift
+Resource: Controlled tag drift decision record
+Purpose: Record the evidence and reason for restoring or adopting one managed tag change.
+
+Environment and Terraform root: __________
+Authorized AWS account and region: __________
+Managed resource address from terraform state list: __________
+Remote resource ID from terraform state show: __________
+Tag key: __________
+Value produced by configuration: __________
+Value previously recorded in state: __________
+Value observed in AWS before reconciliation: __________
+Other differences in refresh-only or normal plan: __________
+Decision — restore configured value or adopt AWS value: __________
+Reason and approval, if required: __________
+Scope check — does an adoption edit affect other tags, resources, or staging? __________
+Reviewed plan: date/time __________; intended actions __________; unexpected actions __________
+Applied action, if any: __________
+Value observed on the same resource ID in AWS afterward: __________
+Fresh normal-plan result: __________
+If changes remain, investigation and follow-up: __________
+
+Verified course plan date: 2026-11-01

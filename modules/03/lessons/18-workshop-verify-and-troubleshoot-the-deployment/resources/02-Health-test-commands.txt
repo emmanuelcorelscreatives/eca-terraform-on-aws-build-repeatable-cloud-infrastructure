@@ -1,0 +1,26 @@
+Terraform on AWS: Build Repeatable Cloud Infrastructure — Lesson 18: Workshop: Verify and Troubleshoot the Deployment
+Resource: Health-test commands
+Purpose: Provide repeatable commands for the approved-client test and first-boot inspection.
+
+In the Terraform root on the approved client:
+terraform output
+APP_URL=$(terraform output -raw app_url)
+curl -i --connect-timeout 5 --max-time 15 "${APP_URL%/}/health"
+
+Replace app_url in the second command with the real endpoint-output name listed by terraform output. Run the same curl command before and after the ingress correction, from the approved client.
+
+For the correction, after editing the existing approved-source input:
+terraform plan -out=health-fix.tfplan
+terraform show health-fix.tfplan
+terraform apply health-fix.tfplan
+
+Apply the saved plan only when inspection shows the intended access-rule correction and no unexpected replacement.
+
+In an authorized Session Manager shell, if available:
+cloud-init status --long
+sudo tail -n 80 /var/log/cloud-init-output.log
+sudo ss -lntp
+
+Use systemctl status and sudo journalctl -u with the actual service-unit name shown in this lab’s bootstrap. The shell inspection supports diagnosis; only the /health request from the approved client proves external application health.
+
+Verified course plan date: 2026-11-01

@@ -1,0 +1,12 @@
+Terraform on AWS: Build Repeatable Cloud Infrastructure — Lesson 20: Bootstrap the S3 Backend Separately
+Resource: bootstrap/.gitignore
+Purpose: Exclude local bootstrap state and generated files without excluding the provider lock file.
+
+.terraform/
+terraform.tfstate
+terraform.tfstate.*
+*.tfplan
+terraform.tfvars
+
+
+Verified course plan date: 2026-11-01

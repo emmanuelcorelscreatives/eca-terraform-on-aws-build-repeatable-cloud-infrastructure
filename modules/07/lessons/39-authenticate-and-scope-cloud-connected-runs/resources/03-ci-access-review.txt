@@ -1,0 +1,34 @@
+Terraform on AWS: Build Repeatable Cloud Infrastructure — Lesson 39: Authenticate and Scope Cloud-Connected Runs
+Resource: ci-access-review.txt
+Purpose: Record the intended trust boundary, distinct environment scopes, and decisions for untrusted runs.
+
+Replace every example identifier with your authorized values before configuring access.
+
+Identity paths
+Local operator: authorized human temporary-credential profile; confirm account with aws sts get-caller-identity.
+CI job: GitHub OIDC token -> exact AWS role trust check -> temporary role credentials -> role permissions policy.
+
+Example development role
+Repository: acme-labs/terraform-aws-lab
+Allowed environment: dev
+Allowed workflow event and ref: workflow_dispatch on refs/heads/main
+AWS account: 111122223333
+AWS region: us-east-1
+Role: ci-dev-identity
+Role trust: exact audience and subject; match the actual repository subject format.
+Environment controls: restrict deployment branch; add reviewer approval when available.
+Role permissions to review before Terraform access: only development resource operations; only the development backend state object and matching .tflock object; bucket listing limited to the required path; narrowly scoped iam:PassRole if the instance profile requires it.
+
+Staging role, if cloud-connected runs are authorized
+Use a separate staging environment, exact staging subject, staging role, staging backend key and lock file, and independently reviewed resource permissions. Do not reuse development's role merely by changing Terraform inputs.
+
+Run decisions
+Fork pull request: formatting and validation only; no deployment role, privileged plan, or apply.
+Manual run from feature branch: the identity job's main-branch condition does not pass.
+Reviewed manual run from main: job may reach the dev environment gate; its token must still satisfy the exact AWS role trust conditions.
+Privileged job using untrusted contribution code or artifacts: do not run.
+
+Before enabling a run
+Confirm the actual account, region, repository owner and repository IDs or older subject format, role name, environment controls, and protected-branch process. Review trust and permissions separately. An identity check is not evidence that resource permissions are safe.
+
+Verified course plan date: 2026-11-01

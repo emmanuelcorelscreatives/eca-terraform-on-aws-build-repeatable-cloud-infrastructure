@@ -1,0 +1,21 @@
+Terraform on AWS: Build Repeatable Cloud Infrastructure — Lesson 18: Workshop: Verify and Troubleshoot the Deployment
+Resource: Approved-client deployment check
+Purpose: Record the failed test, the evidence used to locate the seeded fault, the Terraform correction, and the independent passing test.
+
+Account and region: ______
+Approved client and authorized source range: ______
+Expected environment: ______
+Expected pinned application version: ______
+Actual Terraform endpoint-output name and value: ______
+Initial reviewed plan and apply result: ______
+First approved-client /health request: time ______; HTTP status or connection error ______; response body, if any ______
+EC2 instance: actual ID ______; public address ______; subnet ______; attached security group ______; status-check observations ______
+Subnet route-table association: ______; IPv4 default-route destination and target: ______
+Application inbound rule: protocol ______; port ______; observed source ______; matches approved client? ______
+Management evidence: Session Manager available? ______; cloud-init result ______; bootstrap-log observations ______; listening-port or service observations ______
+Diagnosis and evidence tying it to the fault: ______
+Corrected source range: ______; saved-plan actions reviewed: ______; apply result: ______
+Second /health request from the approved client: time ______; HTTP status ______; reported environment ______; reported version ______
+Pass only if the approved-client request succeeds and both reported values match the intended deployment. Retain the failed request, diagnostic observations, reviewed correction, and passing request together.
+
+Verified course plan date: 2026-11-01

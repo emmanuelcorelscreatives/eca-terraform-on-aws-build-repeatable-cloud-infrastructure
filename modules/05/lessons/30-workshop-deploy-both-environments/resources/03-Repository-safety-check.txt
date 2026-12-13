@@ -1,0 +1,9 @@
+Terraform on AWS: Build Repeatable Cloud Infrastructure — Lesson 30: Workshop: Deploy Both Environments
+Resource: Repository safety check
+Purpose: Keep deployable configuration and lock files while excluding local or sensitive artifacts.
+
+Check modules/app_environment, envs/dev and envs/staging. Verify each root’s distinct key, environment/CIDR, provider arguments, module inputs and outputs. Both roots keep .terraform.lock.hcl tracked. Example inputs and example backend files are not identities or access grants. The repository excludes .terraform directories, state, saved plans, private tfvars, actual *.s3.tfbackend files and common local secret files; ignore rules do not protect files already tracked.
+
+Review git diff --cached --name-only and git diff --cached --check. Expected workshop change is confined to the development input selection, not staging or shared code. Report only redacted observations. Stop before any remote operation in the offline track.
+
+Saved course plan: 2026-11-01. Offline reference adaptation: 2026-12-12.

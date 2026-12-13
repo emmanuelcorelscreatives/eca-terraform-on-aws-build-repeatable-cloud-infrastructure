@@ -1,0 +1,33 @@
+{
+  "kind": "synthetic-classroom-cards-not-terraform-state",
+  "root": "envs/dev",
+  "bucket_label": "CLASSROOM BUCKET (not a deployable name)",
+  "backend_region_label": "CLASSROOM BACKEND REGION",
+  "provider_region_label": "CLASSROOM PROVIDER REGION",
+  "workspace": "default",
+  "state_key": "envs/dev/terraform.tfstate",
+  "lock_key": "envs/dev/terraform.tfstate.tflock",
+  "expected_bindings": {
+    "module.app_environment.aws_vpc.lab": "fixture-vpc-A",
+    "module.app_environment.aws_instance.app": "fixture-instance-A"
+  },
+  "migration_destination": "confirmed-unused-in-scenario",
+  "current": {
+    "version_label": "card-current",
+    "bindings": {
+      "module.app_environment.aws_vpc.lab": "fixture-vpc-A",
+      "module.app_environment.aws_instance.app": "fixture-instance-A"
+    }
+  },
+  "candidate": {
+    "version_label": "card-old",
+    "bindings": {"module.app_environment.aws_vpc.lab": "fixture-vpc-A"}
+  },
+  "inventory_card": ["fixture-vpc-A", "fixture-instance-A"],
+  "collaboration_cards": [
+    {"copy": "A", "condition": "owner-confirmed-active", "outcome": "holds-lock-in-scenario"},
+    {"copy": "B", "condition": "same-tuple-as-A", "outcome": "blocked-in-scenario"},
+    {"copy": "A", "condition": "owner-confirmed-normal-exit", "outcome": "release-reported-in-scenario"},
+    {"copy": "B", "condition": "same-tuple-as-A", "outcome": "eligible-to-retry-in-scenario"}
+  ]
+}

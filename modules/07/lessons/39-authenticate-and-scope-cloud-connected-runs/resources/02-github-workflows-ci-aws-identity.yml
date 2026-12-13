@@ -1,0 +1,26 @@
+Terraform on AWS: Build Repeatable Cloud Infrastructure — Lesson 39: Authenticate and Scope Cloud-Connected Runs
+Resource: .github/workflows/ci-aws-identity.yml
+Purpose: Illustrative manual, main-branch-gated identity-check job; contains no Terraform deployment step.
+
+name: Verify AWS identity
+on: workflow_dispatch
+
+jobs:
+  identity:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: dev
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Request scoped AWS credentials
+        uses: aws-actions/configure-aws-credentials@v6.3.0
+        with:
+          aws-region: us-east-1
+          role-to-assume: arn:aws:iam::111122223333:role/ci-dev-identity
+          allowed-account-ids: '111122223333'
+      - name: Check assumed identity
+        run: aws sts get-caller-identity
+
+Verified course plan date: 2026-11-01

@@ -1,0 +1,59 @@
+Terraform on AWS: Build Repeatable Cloud Infrastructure — Lesson 42: Workshop: Run the Team Change Process
+Resource: Development-to-staging release runbook
+Purpose: Record the reviewed change, bind each environment’s protected plan to its approval and apply, and document the health gate and recovery decision.
+
+Store this record in the team’s restricted release location. Do not paste saved plans, detailed plan output, state, secrets, or sensitive health responses into a public pull request or ticket.
+
+CHANGE
+Change ID: __________
+Reason and expected application version: __________
+Pull request and reviewer: __________
+Approved merged commit ID: __________
+Formatting and validation checks for the reviewed change: __________
+Formatting and validation evidence for the merged checkout: __________
+Planned application health path and version-response check: __________
+Approved client or access path: __________
+
+BEFORE EACH PLAN
+Confirm the checkout commit matches the approved merged commit. Confirm a clean working tree, authorized AWS account and region, environment root, distinct backend location, and required environment-specific inputs. Confirm saved plan files are ignored by Git and accessible only to authorized people. Stop on any mismatch.
+
+DEVELOPMENT — envs/dev
+AWS account: __________  Region: __________  Backend location: __________
+Plan creation time: __________
+Expected and observed resource actions: __________
+Unexpected replacement or network action? __________
+Protected plan location and access path: __________
+SHA-256 digest of envs/dev/release.tfplan: __________
+Reviewer, approval time, approved commit and digest: __________
+Immediately-before-apply commit and digest recheck: __________
+Apply start/end and outcome: __________
+Health test time, HTTP status, version evidence, and result: __________
+Fresh post-apply plan result: __________
+Promotion authorized by and at: __________
+
+STAGING — envs/staging
+AWS account: __________  Region: __________  Backend location: __________
+Confirmed same approved merged commit and intended version: __________
+Plan creation time: __________
+Expected and observed resource actions: __________
+Unexpected replacement or network action? __________
+Protected plan location and access path: __________
+SHA-256 digest of envs/staging/release.tfplan: __________
+Reviewer, approval time, approved commit and digest: __________
+Immediately-before-apply commit and digest recheck: __________
+Apply start/end and outcome: __________
+Health test time, HTTP status, version evidence, and result: __________
+Fresh post-apply plan result: __________
+
+STOP AND RECOVER
+Stop promotion for failed checks or review, identity or backend mismatch, unexplained plan actions, changed commit or digest, stale plan, failed apply, or failed development health. Record the observed condition and current live-resource/state checks: __________
+Decision and reason: forward fix with a newly reviewed commit and plan / return to an earlier approved version through a newly reviewed deployment / pause pending investigation: __________
+Decision owner and time: __________
+New change ID, if applicable: __________
+
+CLOSE
+Confirm neither protected plan was committed, attached to the pull request, or published as a workflow artifact. Record protected evidence location and retention decision: __________
+Confirm local saved plans were removed when retention permits: __________
+Final release decision and owner: __________
+
+Verified course plan date: 2026-11-01

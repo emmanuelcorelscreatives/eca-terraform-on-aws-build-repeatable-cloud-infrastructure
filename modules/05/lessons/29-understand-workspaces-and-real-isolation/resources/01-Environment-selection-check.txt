@@ -1,0 +1,9 @@
+Terraform on AWS: Build Repeatable Cloud Infrastructure — Lesson 29: Understand Workspaces and Real Isolation
+Resource: Environment selection check
+Purpose: A read-only check to use before working in either environment.
+
+Offline: read each root’s backend.tf and main.tf and record the root, default-workspace key, environment and VPC. Expected: envs/dev and envs/staging call one implementation but their default-workspace object keys differ. A name such as default does not identify the same state across roots. The checkout intentionally does not use workspaces to separate environments, and inspecting files does not identify any existing workspace or state.
+
+For a separately authorized lab, confirm the actual working directory, workspace, effective bucket/key, account/role, region and input set before any stateful operation. Stop on any mismatch. Separate state is not a security boundary; permissions and, where needed, separate accounts enforce isolation. Next, test a development-only input in the offline workshop.
+
+Saved course plan: 2026-11-01. Offline reference adaptation: 2026-12-12.

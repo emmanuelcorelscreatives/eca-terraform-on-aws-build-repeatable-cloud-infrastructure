@@ -1,0 +1,28 @@
+Terraform on AWS: Build Repeatable Cloud Infrastructure — Lesson 3: Inspect the Supplied Application and Lab Design
+Resource: Application inspection worksheet
+Purpose: Record the supplied application's requirements and connect each requirement to a planned lab component.
+
+Complete from your supplied application's README, manifest, lock file, source, and artifact information.
+Application and source revision: __________
+Startup command and entry point: __________
+Required runtime and dependencies: __________
+Listen address: __________
+Listen port; configuration or default: __________
+Health method and route: __________
+Expected health status and response: __________
+Fixed artifact identity, such as an immutable revision and checked artifact: __________
+Where the process will run: one EC2 instance
+What must make client access possible: public IPv4 address, public-subnet route to an internet gateway, and an application-port security-group rule limited to the approved source range
+What must make startup possible: the runtime, application files, dependencies, and any required outbound retrieval path
+
+Worked inspection example, not values to assume for your supplied application:
+Startup: npm start -> node server.js
+Runtime: compatible Node.js; application dependencies including Express
+Port: PORT or 3000
+Health: GET /health; HTTP 200; healthy response
+Version label in package.json: 1.0.0
+Artifact identity: record a fixed source revision or checked artifact separately
+
+Source grounding: The sample repository lists its files and run instructions. ([github.com](https://github.com/digitalocean/sample-node-service)) Its manifest specifies the start script, dependency, minimum Node.js version, and version label. ([github.com](https://github.com/digitalocean/sample-node-service/blob/master/package.json)) Its server code specifies the port fallback, health handler, and listen address. ([github.com](https://github.com/digitalocean/sample-node-service/blob/master/server.js)) AWS documents the gateway route and public-address requirements for this network path. ([docs.aws.amazon.com](https://docs.aws.amazon.com/en_en/vpc/latest/userguide/VPC_Internet_Gateway.html?utm_source=openai)) AWS documents security groups as controls on permitted inbound and outbound traffic. ([docs.aws.amazon.com](https://docs.aws.amazon.com/us_us/vpc/latest/userguide/vpc-security-groups.html))
+
+Verified course plan date: 2026-11-01

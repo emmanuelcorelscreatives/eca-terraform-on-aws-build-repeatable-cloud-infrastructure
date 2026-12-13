@@ -1,0 +1,19 @@
+Terraform on AWS: Build Repeatable Cloud Infrastructure — Lesson 13: Build an Environment-Specific VPC and Subnet
+Resource: Development network check
+Purpose: A short address and verification record to use before and after applying.
+
+Before applying: confirm the authorized AWS account and selected region; compare the example ranges with your network plan; use development VPC 10.42.0.0/16, development subnet 10.42.1.0/24, and reserve the separate 10.43.0.0/16 range for staging. A subnet range must fit inside its VPC range. ([docs.aws.amazon.com](https://docs.aws.amazon.com/vpc/latest/userguide/subnet-sizing.html?utm_source=openai)) AWS reserves five IPv4 addresses in each subnet; a /24 therefore has 251 assignable addresses. ([docs.aws.amazon.com](https://docs.aws.amazon.com/vpc/latest/userguide/subnet-sizing.html?utm_source=openai)) A subnet is confined to one availability zone; AWS can choose the zone when none is specified. ([docs.aws.amazon.com](https://docs.aws.amazon.com/us_us/vpc/latest/userguide/configure-subnets.html?utm_source=openai))
+
+Run in the existing Terraform root, in order:
+terraform fmt
+terraform validate
+terraform plan -out=network.tfplan
+terraform show network.tfplan
+terraform apply network.tfplan
+terraform state show aws_vpc.dev
+terraform state show aws_subnet.app
+terraform plan
+
+Apply only after reviewing every action in the saved plan. A saved plan can contain sensitive values and should not be committed. ([developer.hashicorp.com](https://developer.hashicorp.com/terraform/cli/commands/plan?utm_source=openai)) After a successful apply, compare the subnet's vpc_id with the VPC's id in the two state views. The state show command displays attributes at a specified resource address. ([developer.hashicorp.com](https://developer.hashicorp.com/terraform/cli/commands/state/show?utm_source=openai))
+
+Verified course plan date: 2026-11-01

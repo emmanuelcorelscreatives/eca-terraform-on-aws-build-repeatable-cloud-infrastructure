@@ -1,0 +1,19 @@
+Terraform on AWS: Build Repeatable Cloud Infrastructure — Lesson 47: Destroy in Order and Check for Leftovers
+Resource: Environment teardown reconciliation
+Purpose: Record each reviewed apply and reconcile Terraform state with the AWS inventory without confusing retained resources with leftovers.
+
+Authorized AWS account: ______  Region: ______  Operator and date: ______
+
+Development — reviewed plan artifact and review reference: ______  Root: envs/dev  Apply result: ______  Terraform state addresses remaining: ______
+Staging health check after development cleanup — endpoint from existing output: ______  Response observed: ______  Time: ______
+Staging — reviewed plan artifact and review reference: ______  Root: envs/staging  Apply result: ______  Terraform state addresses remaining: ______
+
+For EACH environment, compare pre-destroy IDs and tags with live AWS results. Record ID, observed status, check time, and evidence location for: instances; volumes, including unattached volumes; account-owned snapshots; Elastic IP allocations; VPCs; subnets; route tables; internet gateways; security groups; network interfaces; optional application storage; and optional log groups. Include known untagged items and objects created outside Terraform.
+
+For each remaining match: classify as shared and retained, temporary AWS record, or lab leftover. Record the owner, reason, proposed scoped action, approval, and follow-up result. An empty state address list alone does not close an inventory item.
+
+State backend disposition: retain the S3 bucket and independent bootstrap state for the separately reviewed procedure. If retirement is approved later, account for object versions and delete markers. Do not use indiscriminate force cleanup.
+
+Closeout — development inventory reconciled: ______  Staging inventory reconciled: ______  Open items and owners: ______
+
+Verified course plan date: 2026-11-01

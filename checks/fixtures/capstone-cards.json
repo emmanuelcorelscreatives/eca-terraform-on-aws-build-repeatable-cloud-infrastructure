@@ -1,0 +1,16 @@
+{
+  "kind": "synthetic-paper-cards-only",
+  "approved": {
+    "root": "envs/dev", "workspace": "default", "bucket_label": "FICTIONAL BUCKET", "key": "envs/dev/terraform.tfstate",
+    "backend_region_label": "FICTIONAL BACKEND REGION", "account_label": "FICTIONAL ACCOUNT", "provider_region_label": "FICTIONAL WORKLOAD REGION",
+    "revision_label": "FICTIONAL REVIEWED REVISION", "version": "1.1.0", "sha256": "c62b66204a2e803bec049fe69a730d984d0842e72d4775426d3e2a2f15749f35"
+  },
+  "prior_release": {"version": "1.0.0", "sha256": "59b30ace4da174a42cce91e069652db8b8ca758c33ab51b8298dcaf1aa2a83aa"},
+  "wrong_version_health": {"http": 200, "status": "ok", "environment": "dev", "version": "1.0.0"},
+  "lab_note": {"configured": "dev-trial", "last_recorded": "dev-trial", "outside": "baseline", "staging": "baseline"},
+  "proposed_dev_deletions": [
+    {"address": "module.app_environment.aws_instance.app", "id": "fixture-instance", "owner": "envs/dev"},
+    {"address": "aws_s3_bucket.state", "id": "fixture-bootstrap", "owner": "bootstrap"}
+  ],
+  "closeout": {"dev_managed_addresses": [], "dev_unresolved_ids": ["fixture-volume"], "dev_historical_ids": ["fixture-terminated"], "staging_http": 503, "inventory_scope_known": true}
+}

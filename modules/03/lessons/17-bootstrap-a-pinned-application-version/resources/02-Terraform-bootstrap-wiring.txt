@@ -1,0 +1,20 @@
+Terraform on AWS: Build Repeatable Cloud Infrastructure — Lesson 17: Bootstrap a Pinned Application Version
+Resource: Terraform bootstrap wiring
+Purpose: Read the pinned manifest and render the template into the existing EC2 resource.
+
+locals {
+  app_release = jsondecode(file("${path.module}/versions/app.json"))
+}
+
+# Add these arguments inside the existing aws_instance resource.
+user_data = templatefile("${path.module}/bootstrap/app.sh.tftpl", {
+  version = local.app_release.version
+  url     = local.app_release.url
+  sha256  = local.app_release.sha256
+})
+user_data_replace_on_change = true
+
+# The manifest must contain JSON string fields named version, url, and sha256.
+# Populate them with the supplied, reviewed release values; do not use a moving URL.
+
+Verified course plan date: 2026-11-01

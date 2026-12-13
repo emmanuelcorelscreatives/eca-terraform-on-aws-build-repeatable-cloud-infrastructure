@@ -1,0 +1,11 @@
+Terraform on AWS: Build Repeatable Cloud Infrastructure — Lesson 16: Provision the EC2 Runtime and Identity
+Resource: Runtime review
+Purpose: Checks to perform against the actual plan and provisioned resources.
+
+Before apply: confirm the authorized account and region; enter the supplied compatible AMI ID and documented instance type; check the proposed subnet and restricted application security group; check the instance profile, encrypted root block, and required metadata tokens; investigate any unexpected change to existing resources.
+
+Commands, in order: terraform fmt; terraform validate; terraform plan; terraform apply. Enter the same supplied input values for plan and apply. Review the fresh apply plan before approving it.
+
+After apply: locate the resulting instance ID in the authorized region; compare its image ID, type, subnet, security group, and attached role with the plan; check that IMDSv2 is Required; follow the root volume and check that Encrypted is Yes. Record observed values rather than assuming a successful apply proves every setting.
+
+Verified course plan date: 2026-11-01

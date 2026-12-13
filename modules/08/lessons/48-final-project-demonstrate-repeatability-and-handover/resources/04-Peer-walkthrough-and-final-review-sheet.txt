@@ -1,0 +1,9 @@
+Terraform on AWS: Build Repeatable Cloud Infrastructure — Lesson 48: Final Project: Demonstrate Repeatability and Handover
+Resource: Peer walkthrough and final review sheet
+Purpose: Test whether another authorized learner can use the handover and record the final assessment.
+
+Peer reviewer [ ]; date [ ]; repository revision [ ]. For each test, record instruction used, missing detail, correction owner and retest result: identify authorized account and region [ ]; locate both roots and distinct state keys [ ]; identify the release approval and health criteria [ ]; find evidence with the stated access path [ ]; explain the separate cleanup trails [ ]; identify the backend owner and retention decision [ ]. Do not perform an unapproved cloud action during this review.
+
+Score with evidence locations and open corrections: configuration and reuse [ ] / 25; application environment [ ] / 20; state and separation [ ] / 25; review and troubleshooting [ ] / 15; repeatability and cleanup [ ] / 15. Total [ ] / 100; suggested threshold 70. Regardless of score, correct any exposed credentials or state, shared environment state, unexplained destructive change, or incomplete cleanup evidence. Final reviewer [ ]; outstanding corrections and owners [ ]; decision [ ].
+
+Verified course plan date: 2026-11-01

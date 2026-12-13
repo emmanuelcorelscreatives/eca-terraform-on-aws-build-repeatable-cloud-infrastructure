@@ -1,0 +1,47 @@
+Terraform on AWS: Build Repeatable Cloud Infrastructure — Lesson 8: Declare Resources and Inspect Their Addresses
+Resource: lesson-08-resource-address-commands
+Purpose: Provides the exact resource configuration and commands used to create the tagged parameter, inspect its Terraform address, and verify its AWS identifier and tags.
+
+# resource-marker.tf
+resource "aws_ssm_parameter" "address_lab" {
+  name        = "/terraform-course/address-lab-marker"
+  description = "Marker resource for the Terraform address lab"
+  type        = "String"
+  value       = "managed-by-terraform"
+
+  tags = {
+    Project     = "terraform-on-aws"
+    Environment = "lab"
+    ManagedBy   = "Terraform"
+    Purpose     = "resource-address-demo"
+  }
+}
+
+# Format and validate
+terraform fmt
+terraform validate
+
+# Review and create the resource
+terraform plan
+terraform apply
+# Enter yes only after confirming that the expected parameter is the only planned addition.
+
+# Inspect the Terraform address
+terraform state list
+
+# Inspect the provider-side identifier
+terraform state show aws_ssm_parameter.address_lab
+
+# Verify the AWS object
+aws ssm get-parameter --name "/terraform-course/address-lab-marker" --query "Parameter.{Name:Name,ARN:ARN,Type:Type}" --output table
+
+# Verify the AWS tags
+aws ssm list-tags-for-resource --resource-type "Parameter" --resource-id "/terraform-course/address-lab-marker" --query "TagList[].[Key,Value]" --output table
+
+# Expected identity relationship
+# Terraform address: aws_ssm_parameter.address_lab
+# AWS/provider identifier: /terraform-course/address-lab-marker
+
+# Run the AWS CLI commands against the same authorized account and region configured for the Terraform AWS provider.
+
+Verified course plan date: 2026-11-01

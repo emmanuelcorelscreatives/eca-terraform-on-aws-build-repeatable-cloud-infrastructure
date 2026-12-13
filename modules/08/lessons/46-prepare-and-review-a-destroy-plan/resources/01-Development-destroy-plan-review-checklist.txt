@@ -1,0 +1,30 @@
+Terraform on AWS: Build Repeatable Cloud Infrastructure — Lesson 46: Prepare and Review a Destroy Plan
+Resource: Development destroy-plan review checklist
+Purpose: Record the verified scope and the complete deletion review without executing the plan.
+
+Environment: __________
+Root directory: __________
+Workspace: __________
+Authorized AWS account and effective provider identity: __________
+Provider region and input source: __________
+Backend bucket: __________
+Backend key in configuration: __________
+Backend key recorded by initialized working directory: __________
+Managed-resource addresses from state, with ownership notes: __________
+Data-source addresses, if any: __________
+Saved plan file excluded from Git? __________
+Plan command and development input source used: __________
+For EACH proposed deletion, record address, displayed remote ID, identifying name or tags, ownership, outside dependencies, and review decision:
+1. __________
+2. __________
+Continue until every deletion is accounted for.
+Proposed output removals: __________
+Objects intentionally retained or managed by another root: __________
+Unexpected entries or unresolved ownership: __________
+Final plan summary checked against individual entries? __________
+Review decision: Ready for a later execution decision / Stop and investigate
+Saved plan remains protected and unapplied? __________
+
+Command reference: `terraform state list` reads state addresses. ([developer.hashicorp.com](https://developer.hashicorp.com/terraform/cli/commands/state/list?utm_source=openai)) `aws sts get-caller-identity` identifies the credentials used for that AWS CLI call. ([docs.aws.amazon.com](https://docs.aws.amazon.com/cli/latest/reference/sts/get-caller-identity.html?utm_source=openai)) An S3 backend’s key identifies its state object within the bucket. ([developer.hashicorp.com](https://developer.hashicorp.com/terraform/language/backend/s3?utm_source=openai)) `terraform plan -destroy -out=destroy.tfplan` saves a destroy proposal; a saved plan can contain sensitive values. ([developer.hashicorp.com](https://developer.hashicorp.com/terraform/cli/commands/plan?utm_source=openai)) `terraform show destroy.tfplan` provides the human-readable saved-plan review. ([developer.hashicorp.com](https://developer.hashicorp.com/terraform/cli/commands/show?utm_source=openai))
+
+Verified course plan date: 2026-11-01

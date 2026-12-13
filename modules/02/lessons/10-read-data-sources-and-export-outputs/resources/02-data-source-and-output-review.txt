@@ -1,0 +1,16 @@
+Terraform on AWS: Build Repeatable Cloud Infrastructure — Lesson 10: Read Data Sources and Export Outputs
+Resource: data-source-and-output-review.txt
+Purpose: A short review checklist for confirming lookup ownership, output usefulness and state exposure.
+
+[ ] The data block reads information that already exists.
+[ ] The data-source address begins with data.
+[ ] No resource block claims ownership of the AWS caller identity.
+[ ] Each output has a purpose-based name and description.
+[ ] Each output exposes only a value that another person or tool can use.
+[ ] The plan contains no unexpected managed-resource action.
+[ ] The account ID matches the authorized lab account.
+[ ] Sensitive output behavior is treated as display suppression, not encryption.
+[ ] No sensitive command output is copied into documentation, logs or version control.
+[ ] The data-source address appears in state without being mistaken for a managed AWS object.
+
+Verified course plan date: 2026-11-01

@@ -1,0 +1,46 @@
+Terraform on AWS: Build Repeatable Cloud Infrastructure — Lesson 4: Prepare AWS Identity and Spending Controls
+Resource: Lab identity and spending record
+Purpose: Record verified deployment identity, bounded usage assumptions, estimated cost, and alert status before provisioning.
+
+Authorized training account ID: [copy from your own caller-identity result]
+Authorized role and actual caller Arn: [record your own values]
+Access path: [authorized console role / named temporary-credential profile]
+Deployment Region and effective CLI Region: [record both]
+Price-check date: [date checked]
+
+Example planning quantities — replace if your approved design differs:
+Region: us-east-1
+EC2: 2 Linux t3.micro instances, no more than 12 running hours each = 24 instance-hours
+EBS: 2 × 20 GB gp3, budgeted for a full month
+Public IPv4: 1 per running instance = 24 address-hours
+S3 Standard: 1 GB for a full month
+Outbound internet transfer: 2 GB
+Optional services: none unless priced separately
+
+Illustrative US East calculation, before account-specific credits or allowances:
+EC2: 24 × $0.0104 = $0.2496
+EBS gp3: 40 × $0.08 = $3.20
+Public IPv4: 24 × $0.005 = $0.12
+S3 Standard storage: 1 × $0.023 = $0.023
+Outbound transfer planning charge: 2 × $0.09 = $0.18
+Subtotal: $3.7726
+S3 request allowance: $0.50
+Variation allowance: $1.50
+Working estimate: $5.7726, approximately $5.77
+
+My revised estimate for my approved Region and quantities: [calculate]
+My maximum planned running hours: [record]
+My budget amount, period, and scope: [record]
+Actual-cost alert threshold and recipient: [record]
+Budget creation and recipient verification confirmed by: [record actual evidence]
+Action if spend or usage exceeds plan: pause new resources, check costs and inventory, and retire resources no longer needed.
+
+Read-only identity checks in AWS CloudShell:
+aws sts get-caller-identity
+aws configure list
+If the Bash session needs the demonstrated Region:
+export AWS_REGION=us-east-1
+aws configure list
+Use your approved Region in place of us-east-1 when different. Never put credentials in this record.
+
+Verified course plan date: 2026-11-01

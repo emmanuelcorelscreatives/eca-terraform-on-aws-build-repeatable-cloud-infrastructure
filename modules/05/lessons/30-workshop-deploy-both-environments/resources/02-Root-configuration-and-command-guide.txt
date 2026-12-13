@@ -1,0 +1,9 @@
+Terraform on AWS: Build Repeatable Cloud Infrastructure — Lesson 30: Workshop: Deploy Both Environments
+Resource: Root configuration and command guide
+Purpose: Provide a concrete two-root pattern to align with the module interface and authorized lab settings.
+
+Prerequisites: start from a fresh copy of the reviewed checkout, Terraform 1.14.6, the pinned provider available from a verified local mirror, and the earlier two-root selection review. Use docs/reference-lab.md to perform backend-disabled validation and the mock-only suite. Do not initialize S3, supply credentials, run a deployment plan or apply. The tested case development_tag_exercise sets lab_note=dev-trial; staging_promotion asserts its note remains baseline. The suite uses synthetic inputs and no real deployment.
+
+Trace the dev example input through envs/dev/main.tf into modules/app_environment/runtime.tf; repeat the trace for staging. The learner solution is to change only the dev lab_note selection, not shared code, a backend key or the release. Keep the tracked examples unchanged when handing over a clean reference; do not commit private inputs. Then explain why a passing mock does not establish that a real instance was updated in-place, that real state was isolated, or that a live staging plan is unchanged. Next: read replacement decisions in lesson 31.
+
+Saved course plan: 2026-11-01. Offline reference adaptation: 2026-12-12.
